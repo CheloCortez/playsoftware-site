@@ -13,7 +13,7 @@
   --color-accent-dim: #0b7a5a;
   --color-accent-soft: rgb(0 227 155 / 0.1);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, monospace;
 }
 
@@ -61,40 +61,20 @@
 }
 
 @layer utilities {
-  /* Grid de linhas sutil do hero, apagando nas bordas. */
-  .bg-grid {
-    background-image:
-      repeating-linear-gradient(
-        to right,
-        var(--color-border) 0 1px,
-        transparent 1px 80px
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        var(--color-border) 0 1px,
-        transparent 1px 80px
-      );
-    opacity: 0.35;
-    mask-image: radial-gradient(ellipse 100% 70% at 50% 30%, #000 40%, transparent 100%);
+  /* Fundo do hero: brilho verde sutil vindo do topo. */
+  .bg-hero {
+    background-image: radial-gradient(120% 80% at 50% 0%, #0f2a22 0%, var(--color-bg) 60%);
   }
 
-  /* Brilho verde do hero. Mais fraco no mobile para não lavar o texto. */
-  .bg-glow {
-    background-image: radial-gradient(
-      ellipse 60% 50% at 70% 35%,
-      rgb(0 227 155 / 0.1),
-      transparent 70%
-    );
-  }
-
-  @media (max-width: 767px) {
-    .bg-glow {
-      background-image: radial-gradient(
-        ellipse 90% 40% at 50% 20%,
-        rgb(0 227 155 / 0.06),
-        transparent 70%
-      );
+  /* Cursor do logo piscando (mesmo ritmo do SVG animado da marca). */
+  @keyframes logo-blink {
+    50% {
+      opacity: 0;
     }
+  }
+
+  .logo-cursor {
+    animation: logo-blink 1.06s steps(1) infinite;
   }
 
   .container-page {

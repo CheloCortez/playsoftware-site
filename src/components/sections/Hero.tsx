@@ -20,8 +20,7 @@ function Subtitle() {
 export function Hero() {
   return (
     <section id="home" className="relative overflow-hidden">
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="bg-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="bg-hero pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="container-page relative pb-20 pt-28 md:pb-28 md:pt-36 lg:pb-32 lg:pt-40">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
