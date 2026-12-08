@@ -24,7 +24,8 @@ const fieldClass =
  * trocar por envio de e-mail é substituir o corpo desta função.
  */
 function submitContact(input: ContactInput) {
-  const url = buildWhatsappUrl(site.contact.whatsapp, input);
+  const text = `Olá! Meu nome é ${input.name.trim()} (${input.email.trim()}).\n\n${input.message.trim()}`;
+  const url = buildWhatsappUrl(site.contact.whatsapp, text);
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
