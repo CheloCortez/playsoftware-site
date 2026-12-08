@@ -96,7 +96,14 @@ export function Hero() {
         ref={stageRef}
         className="container-page mt-14 md:mt-20 [perspective:1400px]"
       >
-        <div className="mx-auto max-w-5xl">
+        <div
+          className="mx-auto max-w-5xl"
+          onFocus={pause}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+              resume();
+          }}
+        >
           <motion.div
             style={{ rotateX, scale, transformOrigin: "50% 0%" }}
             onPointerEnter={(e) => e.pointerType === "mouse" && pause()}
@@ -146,10 +153,7 @@ export function Hero() {
                 key={m.kind}
                 type="button"
                 aria-pressed={i === index}
-                onClick={() => {
-                  select(i);
-                  pauseFor(cycleMs * 3);
-                }}
+                onClick={() => select(i)}
                 className={cn(
                   "min-h-11 whitespace-nowrap rounded-full border px-3 text-[13px] font-medium transition-colors sm:px-4 sm:text-sm",
                   i === index

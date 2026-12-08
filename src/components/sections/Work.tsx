@@ -124,7 +124,7 @@ function PinnedShowcase() {
                     i === active ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                   )}
                 >
-                  <div className="overflow-hidden">
+                  <div className="overflow-hidden" inert={i !== active}>
                     <p className="mt-3 max-w-md text-[17px] leading-relaxed text-muted">{p.description}</p>
                     <ProjectLink project={p} />
                   </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
@@ -29,7 +29,6 @@ export function QuoteWizard() {
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<QuoteAnswers>({});
   const reduce = useReducedMotion();
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const interacted = useRef(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const answersRef = useRef(answers);
@@ -46,9 +45,11 @@ export function QuoteWizard() {
   };
 
   // Leva o foco para a pergunta nova (teclado/leitor de tela), só depois de uma interação.
-  useEffect(() => {
-    if (interacted.current) headingRef.current?.focus({ preventScroll: true });
-  }, [step]);
+  // Callback ref: com AnimatePresence mode="wait" a etapa nova só monta depois que a antiga
+  // sai, então focar num efeito de [step] acertaria o título que está saindo.
+  const focusOnMount = useCallback((el: HTMLHeadingElement | null) => {
+    if (el && interacted.current) el.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const onPreselect = (event: Event) => {
@@ -64,12 +65,21 @@ export function QuoteWizard() {
     return () => window.removeEventListener(QUOTE_PRESELECT_EVENT, onPreselect);
   }, []);
 
-  useEffect(() => () => {
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    },
+    [],
+  );
 
   const message = useMemo(
-    () => buildQuoteMessage(quote.intro, quote.steps, answers, quote.details.summaryLabel),
+    () =>
+      buildQuoteMessage(
+        quote.intro,
+        quote.steps,
+        answers,
+        quote.details.summaryLabel,
+      ),
     [answers],
   );
   const whatsappUrl = buildWhatsappUrl(site.contact.whatsapp, message);
@@ -112,7 +122,9 @@ export function QuoteWizard() {
             ))}
           </div>
           <span className="font-mono text-xs text-muted" aria-live="polite">
-            {quote.progressLabel.replace("{n}", String(step + 1)).replace("{total}", String(TOTAL))}
+            {quote.progressLabel
+              .replace("{n}", String(step + 1))
+              .replace("{total}", String(TOTAL))}
           </span>
         </div>
       ) : null}
@@ -130,7 +142,7 @@ export function QuoteWizard() {
           {step < DETAILS_STEP ? (
             <fieldset>
               <legend className="contents">
-                <h3 ref={headingRef} tabIndex={-1} className={headingClass}>
+                <h3 ref={focusOnMount} tabIndex={-1} className={headingClass}>
                   {quote.steps[step]!.question}
                 </h3>
               </legend>
@@ -160,14 +172,18 @@ export function QuoteWizard() {
 
           {step === DETAILS_STEP ? (
             <div>
-              <h3 ref={headingRef} tabIndex={-1} className={headingClass}>
-                <label htmlFor="orcamento-detalhes">{quote.details.question}</label>
+              <h3 ref={focusOnMount} tabIndex={-1} className={headingClass}>
+                <label htmlFor="orcamento-detalhes">
+                  {quote.details.question}
+                </label>
               </h3>
               <textarea
                 id="orcamento-detalhes"
                 rows={3}
                 value={answers.details ?? ""}
-                onChange={(e) => setAnswers((prev) => ({ ...prev, details: e.target.value }))}
+                onChange={(e) =>
+                  setAnswers((prev) => ({ ...prev, details: e.target.value }))
+                }
                 placeholder={quote.details.placeholder}
                 className="mt-6 w-full resize-none rounded-2xl border border-border-soft bg-surface-2 px-4 py-3 text-[16px] text-text placeholder:text-muted/70 focus:border-accent focus:outline-none"
               />
@@ -195,7 +211,7 @@ export function QuoteWizard() {
 
           {step === SUMMARY_STEP ? (
             <div>
-              <h3 ref={headingRef} tabIndex={-1} className={headingClass}>
+              <h3 ref={focusOnMount} tabIndex={-1} className={headingClass}>
                 {quote.summaryTitle}
               </h3>
               <p className="mt-5 max-w-lg whitespace-pre-line rounded-2xl rounded-tl-sm bg-[#103a2c] px-5 py-4 text-[15px] leading-relaxed text-[#e9fff6]">
