@@ -38,7 +38,7 @@ export function Levels() {
                 />
               ))}
             </div>
-            <span className="mt-6 font-mono text-sm text-accent-dim">{level.number}</span>
+            <span className="mt-6 font-mono text-sm text-muted">{level.number}</span>
             <h3 className="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-[-0.03em]">
               {level.title}
             </h3>

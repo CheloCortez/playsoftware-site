@@ -1,8 +1,10 @@
 # Play Software — Site Institucional
 
-Landing page institucional da Play Software, uma software house. É o "cartão de visitas"
-digital da empresa: serviços, portfólio, processo de trabalho, fundadores e um formulário
-de contato que abre o WhatsApp com a mensagem já preenchida.
+Site da Play Software: dois devs que fazem sites, lojas virtuais e sistemas para pequenas e
+médias empresas. A página inteira leva a uma ação, "Quanto custa meu site?": um orçamento
+interativo de três perguntas que abre o WhatsApp com a mensagem já preenchida. No caminho,
+o visitante vê a "vitrine viva" (uma janela de navegador que vira padaria, loja e sistema),
+os trabalhos reais em escada, o que fazemos, como funciona e quem somos.
 
 Site 100% estático, página única (`/`), construído com **Next.js 16** (App Router) e
 **Tailwind CSS v4**. Sem backend, sem banco de dados — todo o conteúdo textual vive num
@@ -42,23 +44,24 @@ npm test && npm run build && npm run lint
 ## Como atualizar o conteúdo
 
 **Todo o conteúdo textual do site vive em [`src/content/site.ts`](./src/content/site.ts).**
-Títulos, parágrafos, itens de serviço, diferenciais, projetos do portfólio, passos do
-processo, fundadores, textos do formulário de contato, links do rodapé, SEO — tudo isso é
-um único objeto `site` tipado. Nenhum componente em `src/components/` deveria ter texto de
+Títulos, mini-sites do hero, projetos, níveis, passos, fundadores, perguntas e opções do
+orçamento, modelo da mensagem do WhatsApp, links do rodapé, SEO — tudo isso é um único
+objeto `site` tipado. Nenhum componente em `src/components/` deveria ter texto de
 marca ou de conteúdo escrito diretamente no JSX; se algo assim aparecer, é para ser movido
 para `site.ts`.
 
-Para trocar um texto, uma cor de destaque, um valor de estatística etc., edite o campo
+Para trocar um texto, uma opção do orçamento, um projeto etc., edite o campo
 correspondente em `site.ts` — os componentes só consomem esses valores, não precisam ser
 tocados.
 
 ### Imagens
 
-- **Portfólio:** `public/portfolio/` — hoje contém SVGs placeholder (`tsteck.svg`,
-  `aulamarcada.svg`, `mercado-livre.svg`, `vortex.svg`). Para trocar por capas reais, ou
-  mantenha os mesmos nomes de arquivo, ou troque o nome e atualize o campo `image` do
-  projeto correspondente em `site.projects` (dentro de `site.ts`). Se a capa real for
-  `.png`/`.jpg` em vez de `.svg`, ajuste a extensão em `image`.
+- **Trabalhos:** `public/portfolio/` — hoje contém SVGs placeholder (`tsteck.svg`,
+  `aulamarcada.svg`, `mercado-livre.svg`, `vortex.svg`). Cada projeto aceita **imagem ou
+  vídeo**: coloque o arquivo em `public/portfolio/` e aponte o campo `media` do projeto em
+  `site.projects`. Arquivos `.mp4`/`.webm` viram vídeo mudo em loop automaticamente
+  (`src/lib/media.ts`); o resto vira imagem. Proporção ideal: 16:10 (é a janela de
+  navegador onde a mídia aparece).
 - **Fundadores:** `public/founders/` — mesma lógica, com os campos `photo` em
   `site.founders`.
 
@@ -71,11 +74,12 @@ funcionamento ou o deploy. Quando os dados reais estiverem disponíveis, atualiz
 |---|---|---|
 | WhatsApp (só dígitos, com DDI) | `site.contact.whatsapp` | `5511999999999` |
 | E-mail | `site.contact.email` | `contato@playsoftware.dev` |
-| URL de cada projeto do portfólio | `site.projects[].url` | `#` (4 projetos) |
+| URL de cada projeto | `site.projects[].url` | `#` em 3 projetos (AulaMarcada já tem a URL real) — com `#`, o link "Ver site" não aparece |
+| Endereço mostrado na barra da janela de cada projeto | `site.projects[].address` | `tsteck.com.br`, `vortexpatins.com.br`, `loja-mercadolivre.com.br` são palpites — conferir |
 | URLs de GitHub / LinkedIn / Instagram | `site.footer.socials[].url` | `#` (os 3 — o rodapé já esconde automaticamente qualquer social cuja URL seja `#`) |
 
-O link de WhatsApp é normalizado (só dígitos) tanto no envio do formulário quanto no link
-direto "WhatsApp direto" — ver `src/lib/whatsapp.ts` — então qualquer formatação (`+55 (11)
+O link de WhatsApp é normalizado (só dígitos) tanto no botão final do orçamento quanto nos
+links diretos — ver `src/lib/whatsapp.ts` — então qualquer formatação (`+55 (11)
 98888-7777`, com espaços, traços etc.) funciona no campo `whatsapp`.
 
 ## Deploy (Vercel)
@@ -96,6 +100,7 @@ Deploy manual pela CLI, se necessário: `npx vercel --prod`.
 - **Next.js 16** (App Router, Turbopack)
 - **React 19**
 - **Tailwind CSS v4** (tokens de design em `src/app/globals.css`, via `@theme`)
+- **Motion** (`motion/react`) — única biblioteca de animação
 - **TypeScript** (strict)
 - **Vitest** para testes unitários
 - **ESLint** (`eslint-config-next`)

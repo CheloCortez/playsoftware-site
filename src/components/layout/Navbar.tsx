@@ -65,7 +65,6 @@ export function Navbar() {
 
         <a
           href={site.navCta.href}
-          data-cursor="grow"
           className="hidden min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-bg transition-colors hover:bg-[#3dffbe] md:inline-flex"
         >
           {site.navCta.label}

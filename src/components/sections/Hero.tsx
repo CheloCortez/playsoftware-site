@@ -20,13 +20,19 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { miniSites, cycleMs } = site.hero;
-  const { index, pause, resume, pauseFor, select } = useAutoCycle(miniSites.length, cycleMs);
+  const { index, pause, resume, pauseFor, select } = useAutoCycle(
+    miniSites.length,
+    cycleMs,
+  );
   const current = miniSites[index]!;
   const reduce = useReducedMotion();
 
   // A janela começa inclinada e se endireita enquanto o hero sai da tela.
   const stageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start end", "start 25%"] });
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "start 25%"],
+  });
   const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 22, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.92, 1]);
 
@@ -39,7 +45,11 @@ export function Hero() {
       };
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="bg-hero relative overflow-hidden pt-28 md:pt-36">
+    <section
+      id="home"
+      aria-labelledby="hero-title"
+      className="bg-hero relative overflow-hidden pt-28 md:pt-36"
+    >
       <div className="container-page text-center">
         <h1
           id="hero-title"
@@ -65,52 +75,66 @@ export function Hero() {
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href={site.navCta.href} icon="arrowRight" className="w-full sm:w-auto">
+          <Button
+            href={site.navCta.href}
+            icon="arrowRight"
+            className="w-full sm:w-auto"
+          >
             {site.navCta.label}
           </Button>
-          <Button href={site.hero.secondaryCta.href} variant="secondary" className="w-full sm:w-auto">
+          <Button
+            href={site.hero.secondaryCta.href}
+            variant="secondary"
+            className="w-full sm:w-auto"
+          >
             {site.hero.secondaryCta.label}
           </Button>
         </div>
       </div>
 
-      <div ref={stageRef} className="container-page mt-14 md:mt-20 [perspective:1400px]">
-        <motion.div
-          style={{ rotateX, scale, transformOrigin: "50% 0%" }}
-          className="mx-auto max-w-5xl"
-          onPointerEnter={(e) => e.pointerType === "mouse" && pause()}
-          onPointerLeave={(e) => e.pointerType === "mouse" && resume()}
-          onPointerDown={(e) => e.pointerType !== "mouse" && pauseFor(6000)}
-        >
-          <BrowserWindow
-            address={
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={current.address}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {current.address}
-                </motion.span>
-              </AnimatePresence>
-            }
-            bodyClassName="aspect-[16/10]"
+      <div
+        ref={stageRef}
+        className="container-page mt-14 md:mt-20 [perspective:1400px]"
+      >
+        <div className="mx-auto max-w-5xl">
+          <motion.div
+            style={{ rotateX, scale, transformOrigin: "50% 0%" }}
+            onPointerEnter={(e) => e.pointerType === "mouse" && pause()}
+            onPointerLeave={(e) => e.pointerType === "mouse" && resume()}
+            onPointerDown={(e) => e.pointerType !== "mouse" && pauseFor(6000)}
           >
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={current.kind}
-                className="absolute inset-0"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-              >
-                <MiniSite data={current} />
-              </motion.div>
-            </AnimatePresence>
-          </BrowserWindow>
+            <BrowserWindow
+              address={
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={current.address}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {current.address}
+                  </motion.span>
+                </AnimatePresence>
+              }
+              bodyClassName="aspect-[16/10]"
+            >
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={current.kind}
+                  className="absolute inset-0"
+                  initial={
+                    reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: EASE }}
+                >
+                  <MiniSite data={current} />
+                </motion.div>
+              </AnimatePresence>
+            </BrowserWindow>
+          </motion.div>
 
           <div
             role="group"
@@ -137,7 +161,7 @@ export function Hero() {
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <Marquee

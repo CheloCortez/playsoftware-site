@@ -9,18 +9,19 @@
 
 ## Visão
 
-Site institucional de página única (`/`) para a Play Software, uma software house. Funciona como
-cartão de visitas digital: apresenta serviços, portfólio, processo de trabalho e
-fundadores, e converte contato via formulário (que abre o WhatsApp com a mensagem
-pré-preenchida) ou link direto de WhatsApp.
+Site de página única (`/`) da Play Software: dois devs que fazem sites, lojas virtuais e
+sistemas para **donos de pequenas e médias empresas**. Não é vitrine de big tech: a página
+inteira existe para o visitante clicar em **"Quanto custa meu site?"** e mandar um orçamento
+pelo WhatsApp (o preço nunca aparece no site; ele descobre na conversa que é barato).
+Linguagem de dono de empresa, sem jargão (SaaS, MVP, sprint, workflow — há teste barrando).
 
 100% estático — sem backend, sem banco de dados, sem CMS. Todo o conteúdo textual vive em
 `src/content/site.ts`.
 
-Spec de design original (aprovado pelo cliente):
-[`docs/superpowers/specs/2026-08-14-playsoftware-site-design.md`](./docs/superpowers/specs/2026-08-14-playsoftware-site-design.md).
-Plano de implementação em 13 tasks:
-[`docs/superpowers/plans/2026-08-14-playsoftware-site.md`](./docs/superpowers/plans/2026-08-14-playsoftware-site.md).
+Spec de design atual (redesign "experiência", aprovado pelos fundadores em 2026-12-08):
+[`docs/superpowers/specs/2026-12-08-redesign-experiencia-design.md`](./docs/superpowers/specs/2026-12-08-redesign-experiencia-design.md),
+com o plano em [`docs/superpowers/plans/2026-12-08-redesign-experiencia.md`](./docs/superpowers/plans/2026-12-08-redesign-experiencia.md).
+A spec/plano de 2026-08-14 são histórico da primeira versão (visual e copy substituídos).
 
 ## Stack e versões
 
@@ -31,6 +32,8 @@ Plano de implementação em 13 tasks:
   `tailwind.config.*` (v4 não usa mais arquivo de config para tokens).
 - **TypeScript** em modo `strict`.
 - **Vitest** para testes unitários (`src/**/*.test.ts`).
+- **Motion** (`motion/react`) — **única** lib de animação. Nada de GSAP, Lenis/rolagem
+  suavizada, WebGL/3D.
 - **ESLint** com `eslint-config-next`.
 
 ## Estrutura de pastas
@@ -38,35 +41,34 @@ Plano de implementação em 13 tasks:
 ```
 src/
   app/                  # App Router: rotas, layout raiz, metadata, CSS global
-    layout.tsx          #   fonts (next/font), <head> metadata, JSON-LD, skip-link
-    page.tsx            #   monta a página inteira: Navbar + seções + Footer
-    globals.css          #   tokens de design (@theme), estilos base, utilitários (.bg-grid, .reveal...)
-    not-found.tsx        #   página 404
-    sitemap.ts            #   gera /sitemap.xml a partir de site.brand.url
-    robots.ts               #   gera /robots.txt a partir de site.brand.url
-    opengraph-image.tsx      #   gera a imagem de Open Graph/Twitter Card (ImageResponse)
-    icon.svg               #   favicon
+    layout.tsx          #   fonts (next/font), <head> metadata, JSON-LD, skip-link, <Cursor />
+    page.tsx            #   monta a página: Navbar + seções + Footer + FloatingCta
+    globals.css         #   tokens (@theme), base, utilitários (.bg-hero, .marquee-track, .logo-cursor, .reveal)
+    not-found.tsx       #   404 (BrowserWindow com endereço "404")
+    sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg (= ícone de docs/marca)
   content/
-    site.ts               # ÚNICA fonte de verdade para todo texto/dado do site
-    site.test.ts           #   testes de integridade do conteúdo (todo campo obrigatório presente etc.)
+    site.ts             # ÚNICA fonte de verdade para todo texto/dado do site
+    site.test.ts        #   integridade do conteúdo (quantidades, nada vazio, sem preço/jargão…)
   components/
-    ui/                   # primitivos genéricos, agnósticos de conteúdo específico
-                            #   (Button, Card, Eyebrow, Heading, Icon, IconBox, Reveal, Section)
-    layout/                # chrome da página: Navbar, MobileMenu, Footer, Logo
-    sections/               # uma seção da landing por arquivo (Hero, Services, Differentials,
-                            #   Portfolio, Process, Founders, CtaStats, Contact, ContactForm, CodeCard)
-                            #   — cada uma consome site.ts, nunca hardcoda texto
+    ui/                 # primitivos agnósticos de conteúdo: BrowserWindow, Marquee, Button,
+                        #   Section, Eyebrow, Heading, Icon
+    layout/             # Navbar, MobileMenu, Footer, Logo (SVG da marca), FloatingCta, Cursor
+    sections/           # Hero (+ hero/MiniSite, hero/useAutoCycle), Work, Levels, HowItWorks,
+                        #   About, QuoteSection, QuoteWizard — cada uma consome site.ts
   lib/
-    cn.ts                   # helper de concatenação de classes (sem dependência externa)
-    contact.ts               # validação do formulário de contato + testes
-    whatsapp.ts               # normalização de telefone e montagem da URL wa.me + testes
+    cn.ts               # concatenação de classes
+    whatsapp.ts         # normalização de telefone + URL wa.me (+ testes)
+    quote.ts            # tipos do orçamento, buildQuoteMessage, evento de pré-seleção (+ testes)
+    media.ts            # mediaKind: vídeo (.mp4/.webm) ou imagem (+ testes)
 public/
-  portfolio/                 # capas dos projetos do portfólio (hoje: SVGs placeholder)
-  founders/                   # fotos dos fundadores (hoje: SVGs placeholder)
+  portfolio/            # mídias dos projetos (hoje SVGs placeholder; aceita .mp4/.webm)
+  founders/             # fotos dos fundadores (hoje SVGs placeholder)
 scripts/
-  shot.sh                     # screenshots headless para auditoria responsiva (leia os
-                              #   comentários do topo: este Chrome tem armadilhas)
-docs/superpowers/              # spec de design e plano de implementação (histórico do SDD)
+  shot.sh               # screenshots headless para auditoria responsiva (leia os
+                        #   comentários do topo: este Chrome tem armadilhas)
+docs/
+  marca/                # logo (SVG/JPG) e o gerador — ver docs/marca/LEIAME.md
+  superpowers/          # specs e planos (histórico do SDD)
 ```
 
 ### Responsabilidade de cada camada
@@ -74,11 +76,12 @@ docs/superpowers/              # spec de design e plano de implementação (hist
 - **`content/site.ts`** é o único lugar onde texto, rótulo, número, URL ou copy de
   marketing deveria existir. Componentes leem daqui; nunca escrevem conteúdo.
 - **`components/ui/`** não sabe nada sobre a Play Software especificamente — são primitivos de
-  layout/estilo reutilizáveis (um `Card` não sabe o que vai dentro dele).
+  layout/estilo reutilizáveis (uma `BrowserWindow` não sabe que site vai dentro dela).
 - **`components/layout/`** é o "esqueleto" que envolve as seções (navbar fixa, menu
   mobile, rodapé) — aparece uma vez por página.
 - **`components/sections/`** é uma seção = um componente = um pedaço de `site.ts`. Ordem
-  das seções na página é definida em `app/page.tsx`.
+  das seções na página é definida em `app/page.tsx`: Hero → Work (trabalhos reais) →
+  Levels (o que fazemos) → HowItWorks → About (quem somos) → QuoteSection (orçamento).
 - **`lib/`** só tem funções puras e testáveis, sem JSX, sem estado de componente.
 
 ## Regra: nada de marca ou contato hardcoded
@@ -88,7 +91,7 @@ e-mail, URL de rede social ou qualquer copy de conteúdo escrito diretamente no 
 se pegar digitando um texto direto num componente, pare e mova o valor para
 `src/content/site.ts` (crie um novo campo tipado se precisar). Isso vale mesmo para
 placeholders — os valores atuais de `site.contact.whatsapp`, `site.contact.email`,
-`site.projects[].url`, `site.footer.socials[].url` e `site.brand.url` **são** placeholders
+`site.projects[].url`/`address`, `site.footer.socials[].url` e `site.brand.url` **são** placeholders
 documentados (ver `README.md`), e o padrão é que troca desses dados seja só editar
 `site.ts`, nunca procurar por strings espalhadas em componentes.
 
@@ -121,58 +124,63 @@ Ao verificar responsividade:
 ## Design system
 
 Tema escuro único (sem modo claro). Os tokens vivem em `src/app/globals.css`, dentro de
-`@theme` — é o único lugar onde essas cores/fontes devem ser definidas.
+`@theme` — é o único lugar onde essas cores/fontes devem ser definidas. As exceções
+intencionais são os **mini-sites ilustrados do hero** (`hero/MiniSite.tsx`), que têm paleta
+própria porque representam sites de clientes, não a Play Software.
 
 ### Paleta
 
 | Token | Hex/valor | Uso |
 |---|---|---|
 | `--color-bg` | `#0a0e10` | Fundo padrão das seções |
-| `--color-bg-alt` | `#0d1214` | Fundo das seções alternadas (`<Section alt>`) e do rodapé |
-| `--color-surface` | `#12171a` | Fundo de cards |
-| `--color-surface-2` | `#171d21` | Fundo de inputs, hover de cards |
+| `--color-bg-alt` | `#0d1214` | Seções alternadas (`<Section alt>`) e rodapé |
+| `--color-surface` | `#12171a` | Fundo de cards e da janela de navegador |
+| `--color-surface-2` | `#171d21` | Inputs, barra da janela |
 | `--color-border` | `#1f262a` | Borda padrão |
-| `--color-border-soft` | `#2a3338` | Borda em hover/estado ativo |
+| `--color-border-soft` | `#2a3338` | Borda em hover/estado ativo, borda da janela |
 | `--color-text` | `#e8edef` | Texto principal |
-| `--color-muted` | `#8a9ba3` | Texto secundário/legendas |
+| `--color-muted` | `#8a9ba3` | Texto secundário |
 | `--color-accent` | `#00e39b` | **Única cor de destaque do site.** Verde. |
-| `--color-accent-dim` | `#0b7a5a` | Variante escurecida do accent (ex.: números `01`–`05` do processo) |
-| `--color-accent-soft` | `rgb(0 227 155 / 0.1)` | Fundo sutil (ex.: `IconBox`) |
+| `--color-accent-dim` | `#0b7a5a` | Reservado; contraste insuficiente para texto pequeno sobre `surface` |
+| `--color-accent-soft` | `rgb(0 227 155 / 0.1)` | Hover sutil de chips |
 
-**Uma cor só.** Na dúvida sobre qual cor usar, use `--color-muted` ou `--color-border`.
-Verde (`--color-accent`) é só para destaque de verdade — CTA principal, ícones,
-palavra-chave de um heading, badges de status. Não vire decoração.
+`.bg-hero` = gradiente radial `#0f2a22` → `--color-bg` (hero, orçamento, 404).
+Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ativo).
 
 ### Tipografia
 
-- **Inter** (`--font-sans`, via `next/font/google`) — texto geral.
-- **JetBrains Mono** (`--font-mono`, via `next/font/google`) — eyebrows em caixa alta
-  (`SERVIÇOS · O QUE FAZEMOS`), números do processo (`01`–`05`), o `CodeCard` do hero,
-  rótulos de formulário.
+- **Inter Tight** (`--font-sans`) — tudo. Títulos `font-extrabold`/`font-black` com
+  `tracking` bem negativo (`-0.03em` a `-0.05em`) e tamanho fluido via `clamp()`.
+- **JetBrains Mono** (`--font-mono`) — eyebrows, tags de projeto, endereços na barra da
+  janela, números de etapa. Eyebrows em **caixa normal** (sem uppercase/tracking largo).
 
-### Padrões visuais recorrentes
+### Padrões visuais
 
-- **Eyebrow**: `font-mono text-xs uppercase tracking-[0.2em] text-accent` — precede quase
-  todo heading de seção.
-- **Heading**: extrabold, `tracking-tight`, tamanho fluido via `clamp()`, com uma palavra
-  de destaque em `<em>` itálico na cor accent (ex.: "de Alta *Fidelidade.*").
-- **Card**: `rounded-xl border border-border bg-surface`; variante `interactive` adiciona
-  hover (`border-border-soft` + `bg-surface-2`).
-- **IconBox**: ícone dentro de `rounded-lg bg-accent-soft text-accent`, tamanho `size-10`
-  (ou `size-9` na variante `sm`).
-- **Botão primário**: `bg-accent text-bg`, pill/`rounded-lg`. **Secundário**: borda, fundo
-  transparente. Ambos `min-h-11`.
-- **Seções**: `py-16 md:py-24 lg:py-28`, alternando fundo `bg-bg`/`bg-bg-alt` seção a
-  seção (`<Section alt>`), largura de conteúdo via `.container-page` (max-width 1200px).
-- **Reveal-on-scroll**: `.reveal` em `globals.css` é CSS puro (`animation-timeline:
-  view()`), sem JavaScript e sem dependência de biblioteca — o conteúdo é visível por
-  padrão e só anima onde o navegador suporta scroll-driven animations e o usuário não
-  pediu `prefers-reduced-motion`. Não reintroduza uma versão em JS/IntersectionObserver
-  disso; foi trocado de propósito (ver commit `947809c`) para nunca deixar o hero em
-  branco caso JS falhe ou demore.
-- **Estética "código"**: o `CodeCard` do hero simula uma janela de editor (três bolinhas
-  de semáforo, fonte mono, sintaxe colorida simples) — é o único lugar do site com esse
-  motivo, não repita em outras seções.
+- **`BrowserWindow` é o motivo visual do site** (substituiu o antigo CodeCard): três
+  bolinhas + barra de endereço; o corpo é `@container`, então o conteúdo pode escalar em
+  `cqw`. Usado no hero (mini-sites), nos trabalhos (mídia dos projetos) e na 404.
+- **Uma ousadia só:** a janela do hero (inclinada, endireita com o scroll, troca sozinha
+  a cada `site.hero.cycleMs`, pausa no hover/toque, abas para escolher). O resto da página
+  é calmo — não espalhe animações de entrada por seção.
+- **Heading**: `text` + `emphasis` (verde, não itálico) + `end` opcional.
+- **Botões**: pill (`rounded-full`), `min-h-12`; primário `bg-accent text-bg`.
+- **Seções**: `py-20 md:py-28 lg:py-36`, alternando `bg-bg`/`bg-bg-alt`.
+
+### Regra de animação: o servidor já mostra tudo
+
+O HTML pré-renderizado mostra o estado final visível de tudo (primeira palavra e primeiro
+mini-site do hero, os 4 projetos, o orçamento na etapa 1 e o link direto de WhatsApp).
+Animações nunca partem de `opacity: 0` no SSR: use `initial={false}` no `AnimatePresence`
+ou anime só depois de montar. `.reveal` em CSS puro (`animation-timeline: view()`) continua
+permitido; **não** reintroduza reveal via JS/IntersectionObserver (ver commit `947809c`).
+`prefers-reduced-motion`: sem cursor custom, marquee parado, trocas só com fade.
+
+### Orçamento → WhatsApp
+
+`QuoteWizard` monta a mensagem com `buildQuoteMessage` e o botão final é um `<a href>`
+comum com `target="_blank"` — **não** troque por `window.open` (Safari/iOS bloqueia
+pop-up aberto fora do clique). Os cards de `Levels` disparam `QUOTE_PRESELECT_EVENT` para
+pré-selecionar o que o visitante precisa.
 
 ## Testes
 
