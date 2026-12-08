@@ -67,10 +67,10 @@ export function MobileMenu({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden">
+    <div className="fixed inset-0 z-50 lg:hidden">
       <button
         type="button"
-        aria-label="Fechar menu"
+        aria-label={site.a11y.closeMenu}
         onClick={onClose}
         className="absolute inset-0 h-full w-full bg-bg/80 backdrop-blur-sm"
       />
@@ -79,17 +79,17 @@ export function MobileMenu({
         id="menu-mobile"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu de navegação"
+        aria-label={site.a11y.menuLabel}
         className="relative mt-16 border-b border-border bg-bg-alt px-5 pb-8 pt-4"
       >
-        <nav aria-label="Navegação principal">
+        <nav aria-label={site.a11y.mainNav}>
           <ul className="flex flex-col">
             {site.nav.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={onClose}
-                  className="flex min-h-14 items-center border-b border-border text-lg font-medium text-text transition-colors hover:text-accent"
+                  className="flex min-h-14 items-center border-b border-border text-2xl font-bold tracking-tight text-text transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -100,7 +100,7 @@ export function MobileMenu({
         <a
           href={site.navCta.href}
           onClick={onClose}
-          className="mt-6 flex min-h-12 w-full items-center justify-center rounded-lg bg-accent text-sm font-semibold text-bg"
+          className="mt-6 flex min-h-12 w-full items-center justify-center rounded-full bg-accent text-[15px] font-semibold text-bg"
         >
           {site.navCta.label}
         </a>

@@ -22,7 +22,7 @@ export function Navbar() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 768px)");
+    const mql = window.matchMedia("(min-width: 1024px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) closeMenu();
     };
@@ -39,16 +39,16 @@ export function Navbar() {
           : "border-b border-transparent",
       )}
     >
-      <div className="container-page flex h-16 items-center justify-between">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <a
           href="#home"
-          aria-label={`${site.brand.name} — início`}
+          aria-label={site.a11y.homeLink}
           className="inline-flex min-h-11 items-center"
         >
-          <Logo />
+          <Logo className="h-6 md:h-7" />
         </a>
 
-        <nav aria-label="Navegação principal" className="hidden md:block">
+        <nav aria-label={site.a11y.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-8">
             {site.nav.map((link) => (
               <li key={link.href}>
@@ -65,7 +65,8 @@ export function Navbar() {
 
         <a
           href={site.navCta.href}
-          className="hidden min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-bg transition-colors hover:bg-accent/90 md:inline-flex"
+          data-cursor="grow"
+          className="hidden min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-bg transition-colors hover:bg-[#3dffbe] md:inline-flex"
         >
           {site.navCta.label}
         </a>
@@ -76,8 +77,8 @@ export function Navbar() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-controls="menu-mobile"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-          className="inline-flex size-11 items-center justify-center rounded-lg text-text md:hidden"
+          aria-label={menuOpen ? site.a11y.closeMenu : site.a11y.openMenu}
+          className="inline-flex size-11 items-center justify-center rounded-lg text-text lg:hidden"
         >
           {menuOpen ? (
             <X className="size-6" aria-hidden="true" />

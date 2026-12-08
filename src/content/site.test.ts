@@ -1,61 +1,73 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
 
+/** Junta todas as strings de um valor (objeto/array aninhado). */
+function allStrings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(allStrings);
+  if (value && typeof value === "object") return Object.values(value).flatMap(allStrings);
+  return [];
+}
+
 describe("conteúdo do site", () => {
   it("tem as quantidades esperadas de itens em cada seção", () => {
-    expect(site.services_list).toHaveLength(6);
-    expect(site.differentials_list).toHaveLength(4);
+    expect(site.hero.miniSites.map((m) => m.kind)).toEqual(["institucional", "loja", "sistema"]);
     expect(site.projects).toHaveLength(4);
-    expect(site.process.steps).toHaveLength(5);
+    expect(site.levels.items.map((l) => l.need)).toEqual(["site", "loja", "sistema"]);
+    expect(site.howItWorks.steps.map((s) => s.number)).toEqual(["01", "02", "03"]);
     expect(site.founders).toHaveLength(2);
-    expect(site.stats).toHaveLength(3);
-    expect(site.nav).toHaveLength(4);
+    expect(site.quote.steps.map((s) => s.id)).toEqual(["business", "need", "when"]);
   });
 
-  it("não deixa nenhum texto vazio", () => {
-    const textos = [
-      site.brand.name,
-      site.brand.tagline,
-      site.hero.badge,
-      site.hero.title,
-      site.hero.subtitle,
-      ...site.services_list.flatMap((s) => [s.title, s.description]),
-      ...site.differentials_list.flatMap((d) => [d.title, d.description]),
-      ...site.projects.flatMap((p) => [p.tag, p.title, p.description]),
-      ...site.process.steps.flatMap((s) => [s.number, s.title, s.description]),
-      ...site.founders.flatMap((f) => [f.name, f.role, f.quote, f.education]),
-      ...site.stats.flatMap((s) => [s.value, s.label]),
-    ];
-    for (const texto of textos) {
-      expect(texto.trim().length).toBeGreaterThan(0);
+  it("dá pelo menos duas opções, com ids únicos, a cada etapa do orçamento", () => {
+    for (const step of site.quote.steps) {
+      expect(step.options.length).toBeGreaterThanOrEqual(2);
+      const ids = step.options.map((o) => o.id);
+      expect(new Set(ids).size).toBe(ids.length);
     }
   });
 
-  it("usa acentuação em português (nenhum texto é ASCII puro por engano)", () => {
-    const comAcento = [
-      site.hero.title,
-      site.services_list[0]!.description,
-      site.process.title,
-    ];
-    expect(comAcento.some((t) => /[áàâãéêíóôõúç]/i.test(t))).toBe(true);
+  it("cada nível de 'o que fazemos' existe como opção da etapa need", () => {
+    const need = site.quote.steps.find((s) => s.id === "need")!;
+    const ids = need.options.map((o) => o.id);
+    for (const level of site.levels.items) {
+      expect(ids).toContain(level.need);
+    }
   });
 
-  it("numera as etapas do processo de 01 a 05", () => {
-    expect(site.process.steps.map((s) => s.number)).toEqual([
-      "01",
-      "02",
-      "03",
-      "04",
-      "05",
-    ]);
+  it("não deixa nenhum texto vazio", () => {
+    const textos = allStrings(site);
+    expect(textos.length).toBeGreaterThan(50);
+    for (const texto of textos) {
+      expect(texto.trim().length, JSON.stringify(texto)).toBeGreaterThan(0);
+    }
+  });
+
+  it("não fala em preço nem usa jargão de big tech", () => {
+    const tudo = JSON.stringify(site);
+    expect(tudo).not.toMatch(/R\$|\bSaaS\b|\bMVP\b|workflow|sprint/i);
+  });
+
+  it("usa acentuação em português (nenhum texto é ASCII puro por engano)", () => {
+    const comAcento = [site.hero.subtitle, site.levels.items[0]!.description, site.quote.subtitle];
+    expect(comAcento.some((t) => /[áàâãéêíóôõúç]/i.test(t))).toBe(true);
   });
 
   it("expõe o telefone do WhatsApp só com dígitos", () => {
     expect(site.contact.whatsapp).toMatch(/^\d{12,13}$/);
   });
 
-  it("garante que subtitleHighlight aparece exatamente uma vez em hero.subtitle", () => {
-    const { subtitle, subtitleHighlight } = site.hero;
-    expect(subtitle.split(subtitleHighlight)).toHaveLength(2);
+  it("mostra os projetos em escada, do mais simples ao mais completo", () => {
+    expect(site.projects.map((p) => p.title)).toEqual([
+      "TSTECK Equipamentos",
+      "Vortex Patins",
+      "Site Mercado Livre",
+      "AulaMarcada",
+    ]);
+  });
+
+  it("aponta o CTA principal e o flutuante para o orçamento", () => {
+    expect(site.navCta.href).toBe("#orcamento");
+    expect(site.floatingCta.href).toBe("#orcamento");
   });
 });

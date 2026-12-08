@@ -17,11 +17,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn(
-        "py-16 md:py-24 lg:py-28",
-        alt ? "bg-bg-alt" : "bg-bg",
-        className,
-      )}
+      className={cn("py-20 md:py-28 lg:py-36", alt ? "bg-bg-alt" : "bg-bg", className)}
     >
       <div className="container-page">{children}</div>
     </section>

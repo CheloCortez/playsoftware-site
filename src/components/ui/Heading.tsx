@@ -1,38 +1,35 @@
 import { cn } from "@/lib/cn";
 
 /**
- * `emphasis` is optional and rendered in italic accent green only when the
- * caller passes it explicitly (Hero, CtaStats, Contact). In Services,
- * Differentials, Portfolio, Process and About, `titleEmphasis` is instead
- * concatenated into the plain `text` prop by the section itself — that's a
- * deliberate content decision (the accented `<em>` treatment is reserved
- * for those three sections), not a bug or an oversight to "fix" by wiring
- * `emphasis` through everywhere.
+ * Título de seção. `emphasis` (opcional) sai em verde, logo depois de `text`;
+ * `end` (opcional) volta à cor normal depois do destaque ("Quanto custa o *seu* site?").
  */
 export function Heading({
   as: Tag = "h2",
   id,
   text,
   emphasis,
+  end,
   className,
 }: {
   as?: "h1" | "h2";
   id?: string;
   text: string;
   emphasis?: string;
+  end?: string;
   className?: string;
 }) {
   const size =
     Tag === "h1"
-      ? "text-[clamp(2.5rem,7vw,4.5rem)]"
-      : "text-[clamp(2rem,4.5vw,3rem)]";
+      ? "text-[clamp(2.5rem,8vw,5.25rem)]"
+      : "text-[clamp(2.125rem,5.5vw,4rem)]";
 
   return (
     <Tag
       id={id}
       className={cn(
         size,
-        "font-extrabold leading-[1.08] tracking-tight text-balance",
+        "font-extrabold leading-[0.98] tracking-[-0.04em] text-balance",
         className,
       )}
     >
@@ -40,9 +37,10 @@ export function Heading({
       {emphasis ? (
         <>
           {" "}
-          <em className="italic text-accent">{emphasis}</em>
+          <em className="not-italic text-accent">{emphasis}</em>
         </>
       ) : null}
+      {end ? ` ${end}` : null}
     </Tag>
   );
 }

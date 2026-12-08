@@ -1,15 +1,7 @@
+import type { NeedId, QuoteStep } from "@/lib/quote";
+
 export type IconName =
-  | "code"
-  | "layers"
-  | "rocket"
-  | "monitor"
-  | "globe"
-  | "refresh"
-  | "target"
-  | "zap"
-  | "shield"
   | "message"
-  | "send"
   | "mail"
   | "arrowRight"
   | "externalLink"
@@ -18,287 +10,292 @@ export type IconName =
   | "instagram";
 
 export type NavLink = { label: string; href: string };
-export type Service = { icon: IconName; title: string; description: string };
-export type Differential = { icon: IconName; title: string; description: string };
+export type MiniSiteKind = "institucional" | "loja" | "sistema";
+export type MiniSite = {
+  kind: MiniSiteKind;
+  /** Palavra que completa o título do hero ("Seu site novo, seja para uma …"). */
+  word: string;
+  /** Endereço fictício mostrado na barra da janela. */
+  address: string;
+  brandName: string;
+  headline: string;
+  items: readonly string[];
+};
 export type Project = {
   tag: string;
   title: string;
   description: string;
+  /** "#" = sem link público (o link não é renderizado). */
   url: string;
-  image: string;
+  /** Endereço mostrado na barra da janela de navegador. */
+  address: string;
+  /** Imagem ou vídeo (.mp4/.webm) em /public. */
+  media: string;
 };
-export type ProcessStep = { number: string; title: string; description: string };
-export type Founder = {
-  name: string;
-  role: string;
-  quote: string;
-  education: string;
-  photo: string;
+export type Level = {
+  need: Exclude<NeedId, "nao-sei">;
+  number: string;
+  title: string;
+  description: string;
+  examples: string;
+  cta: string;
 };
-export type Stat = { value: string; label: string };
+export type Step = { number: string; title: string; description: string };
+export type Founder = { name: string; role: string; quote: string; photo: string };
 export type SocialLink = { icon: IconName; label: string; url: string };
 
 export const site = {
   brand: {
     name: "Play Software",
-    /** Parte do nome pintada de verde no logo (as duas partes são separadas por um espaço). */
-    nameAccent: "Play",
-    nameRest: "Software",
     url: "https://playsoftware.dev",
     tagline:
-      "Studio de engenharia dedicado a construir soluções digitais de alto valor, com rigor técnico e visão de negócio.",
+      "Dois devs que fazem sites e sistemas para pequenas e médias empresas. Do simples ao completo, sem burocracia.",
     copyright: "© 2026 Play Software. Todos os direitos reservados.",
   },
 
+  a11y: {
+    skipLink: "Pular para o conteúdo",
+    homeLink: "Play Software — início",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    menuLabel: "Menu de navegação",
+    mainNav: "Navegação principal",
+    footerNav: "Navegação do rodapé",
+  },
+
   nav: [
-    { label: "Home", href: "#home" },
-    { label: "Serviços", href: "#servicos" },
-    { label: "Portfólio", href: "#portfolio" },
-    { label: "Sobre", href: "#sobre" },
+    { label: "Trabalhos", href: "#trabalhos" },
+    { label: "O que fazemos", href: "#servicos" },
+    { label: "Como funciona", href: "#como-funciona" },
+    { label: "Quem somos", href: "#sobre" },
   ] satisfies NavLink[],
 
-  navCta: { label: "Agendar Conversa", href: "#contato" },
+  navCta: { label: "Quanto custa meu site?", href: "#orcamento" },
+  floatingCta: { label: "Quanto custa meu site?", href: "#orcamento" },
 
   hero: {
-    badge: "SOFTWARE HOUSE DIGITAL",
-    title: "Transformando ideias em",
-    titleEmphasis: "produtos",
+    titleLead: "Seu site novo, seja para uma",
     subtitle:
-      "Desenvolvimento de sistemas web com rigor técnico e pragmatismo. Onde a excelência técnica encontra a estratégia de escala.",
-    /** Trecho de `subtitle` destacado em branco. */
-    subtitleHighlight: "excelência técnica",
-    primaryCta: { label: "Iniciar um Projeto", href: "#contato" },
-    secondaryCta: { label: "Explorar Case Studies", href: "#portfolio" },
-    codeTitle: "PlaySoftware.StartProject",
-    /** Identificador usado dentro do snippet de código do CodeCard. */
-    codeIdentifier: "playSoftware",
-    deliveryLabel: "Taxa de Entrega",
-    deliveryValue: "100%",
-  },
-
-  services: {
-    eyebrow: "SERVIÇOS · O QUE FAZEMOS",
-    title: "Soluções Digitais",
-    titleEmphasis: "de Alta Fidelidade.",
-    subtitle:
-      "Construímos software que não apenas funciona bem, mas que acompanha o mercado e se torna parte do sucesso do seu negócio.",
-  },
-
-  differentials: {
-    eyebrow: "DIFERENCIAIS",
-    title: "O Rigor que seu",
-    titleEmphasis: "Projeto Merece.",
-  },
-
-  portfolio: {
-    eyebrow: "NOSSOS CASES",
-    title: "Projetos em Produção.",
-    linkLabel: "Visitar projeto",
-  },
-
-  process: {
-    eyebrow: "PROCESSO",
-    title: "Workflow de Engenharia",
-    subtitle:
-      "Um processo iterativo e transparente para entregar, medir e evoluir o produto a cada sprint.",
-    steps: [
+      "Do site simples ao sistema completo. Feito por dois devs, sem burocracia e com preço que cabe no seu negócio.",
+    secondaryCta: { label: "Ver trabalhos reais", href: "#trabalhos" },
+    cycleMs: 3000,
+    miniSites: [
       {
-        number: "01",
-        title: "Discovery",
-        description:
-          "Análise profunda do cenário e identificação de requisitos estratégicos.",
+        kind: "institucional",
+        word: "padaria.",
+        address: "padariadonarosa.com.br",
+        brandName: "Padaria Dona Rosa",
+        headline: "Pão quentinho desde 1987.",
+        items: ["Cardápio", "Encomendas", "Como chegar"],
       },
       {
-        number: "02",
-        title: "Arquitetura",
-        description:
-          "Definição de infraestrutura e stack tecnológico escalável e adequado.",
+        kind: "loja",
+        word: "loja de roupas.",
+        address: "atelieluma.com.br",
+        brandName: "Ateliê Luma",
+        headline: "Coleção de verão",
+        items: ["Vestidos", "Camisas", "Acessórios", "Calças"],
       },
       {
-        number: "03",
-        title: "UX/UI Design",
-        description:
-          "Interfaces de alta performance com UX/UI coerentes ao produto e mercado.",
+        kind: "sistema",
+        word: "clínica inteira.",
+        address: "app.clinicavida.com.br",
+        brandName: "Clínica Vida",
+        headline: "Agenda de hoje",
+        items: ["Agenda", "Pacientes", "Financeiro", "Relatórios"],
       },
-      {
-        number: "04",
-        title: "Sprint Dev",
-        description:
-          "Desenvolvimento com entregas contínuas, qualidade de código e revisões constantes.",
-      },
-      {
-        number: "05",
-        title: "Launch & Scale",
-        description:
-          "Deploy com suporte pós-entrega, monitoramento e evoluções contínuas do produto.",
-      },
-    ] satisfies ProcessStep[],
-    highlight: {
-      icon: "message" as IconName,
-      title: "Validação contínua com você",
-      description:
-        "A cada etapa, fazemos uma conversa para alinhar expectativas, validar decisões e garantir que o produto segue no caminho certo.",
-    },
+    ] satisfies MiniSite[],
   },
 
-  about: {
-    eyebrow: "FUNDADORES · LEADERSHIP",
-    title: "Mentes por trás",
-    titleEmphasis: "da execução.",
+  work: {
+    eyebrow: "Trabalhos reais · já estão no ar",
+    title: "Do mais simples ao",
+    titleEmphasis: "mais completo.",
     subtitle:
-      "A união entre visão técnica e visão de negócios é o que torna cada projeto uma solução real, não apenas código.",
+      "Cada projeto resolveu um problema diferente: aparecer no Google, vender online ou organizar a operação inteira.",
+    linkLabel: "Ver site",
   },
-
-  cta: {
-    title: "O próximo sistema que vai mudar o jogo",
-    titleEmphasis: "começa aqui.",
-    subtitle:
-      "Projetos desenvolvidos com foco em performance, clareza e resultado. Tecnologia aplicada com visão prática de mercado.",
-  },
-
-  stats: [
-    { value: "10+", label: "Projetos Entregues" },
-    { value: "100%", label: "Foco em Soluções Web" },
-    { value: "4+", label: "Segmentos Atendidos" },
-  ] satisfies Stat[],
-
-  services_list: [
-    {
-      icon: "code",
-      title: "Desenvolvimento de SaaS",
-      description:
-        "Plataformas multi-tenant com arquitetura escalável e alto desempenho para atender milhares de usuários com eficiência.",
-    },
-    {
-      icon: "layers",
-      title: "Micro-SaaS",
-      description:
-        "Soluções ultra-focadas, rentáveis e com baixo custo operacional. Ideal para nichos específicos e operações enxutas.",
-    },
-    {
-      icon: "rocket",
-      title: "MVPs de Engenharia",
-      description:
-        "Validação rápida de conceitos com código de produção real, não protótipos descartáveis. Do zero ao mercado com velocidade.",
-    },
-    {
-      icon: "monitor",
-      title: "Sistemas Customizados",
-      description:
-        "Digitalização de operações complexas com interfaces intuitivas, regras de negócio sofisticadas e fluxos automatizados.",
-    },
-    {
-      icon: "globe",
-      title: "Experiências Web",
-      description:
-        "Marketing sites com estratégia de conversão, landing pages de alto desempenho e plataformas digitais que geram resultado.",
-    },
-    {
-      icon: "refresh",
-      title: "Modernização de Stack",
-      description:
-        "Refatoração e evolução de sistemas legados para tecnologias modernas, garantindo performance e manutenibilidade.",
-    },
-  ] satisfies Service[],
-
-  differentials_list: [
-    {
-      icon: "target",
-      title: "Foco no que importa pra você",
-      description:
-        "Não entregamos só código. Entregamos soluções que fazem sentido pro seu negócio. Cada funcionalidade é pensada pra gerar resultado real, não só preencher requisito.",
-    },
-    {
-      icon: "zap",
-      title: "Agilidade de verdade",
-      description:
-        "Trabalhamos em ciclos rápidos com entregas frequentes. Você acompanha a evolução do projeto de perto e participa de cada decisão importante.",
-    },
-    {
-      icon: "shield",
-      title: "Feito pra crescer com você",
-      description:
-        "Seu projeto começa pronto pra escalar. Não importa se hoje são 10 usuários ou amanhã serão 10 mil, a base já está preparada desde o início.",
-    },
-    {
-      icon: "message",
-      title: "Comunicação clara, prazos e preços reais",
-      description:
-        "Sem surpresas. Falamos de forma direta, cumprimos o que combinamos e praticamos preços justos. Você sabe exatamente o que esperar em cada etapa.",
-    },
-  ] satisfies Differential[],
 
   projects: [
     {
-      tag: "SITE INSTITUCIONAL",
+      tag: "Site institucional",
       title: "TSTECK Equipamentos",
       description:
-        "Presença digital empresarial construída para transmitir solidez e confiança no segmento de equipamentos industriais.",
+        "Site para uma empresa de equipamentos industriais passar solidez e ser encontrada por novos clientes.",
       url: "#",
-      image: "/portfolio/tsteck.svg",
+      address: "tsteck.com.br",
+      media: "/portfolio/tsteck.svg",
     },
     {
-      tag: "PLATAFORMA SAAS",
-      title: "AulaMarcada",
-      description:
-        "Sistema completo de agendamento e gestão de aulas particulares, com painel do professor e experiência do aluno integrada.",
-      url: "#",
-      image: "/portfolio/aulamarcada.svg",
-    },
-    {
-      tag: "OPERAÇÃO COMERCIAL DIGITAL",
-      title: "Site Mercado Livre",
-      description:
-        "Plataforma de operação comercial digital com foco em performance e experiência de compra otimizada.",
-      url: "#",
-      image: "/portfolio/mercado-livre.svg",
-    },
-    {
-      tag: "E-COMMERCE · MARCA",
+      tag: "Loja virtual · marca",
       title: "Vortex Patins",
       description:
-        "Presença digital de nicho para marca de patins. E-commerce com identidade visual forte e experiência de compra premium.",
+        "Loja de uma marca de patins com identidade forte, para vender direto ao cliente sem depender de marketplace.",
       url: "#",
-      image: "/portfolio/vortex.svg",
+      address: "vortexpatins.com.br",
+      media: "/portfolio/vortex.svg",
+    },
+    {
+      tag: "Operação de vendas",
+      title: "Site Mercado Livre",
+      description:
+        "Site para uma operação de vendas online, rápido e pensado para quem compra pelo celular.",
+      url: "#",
+      address: "loja-mercadolivre.com.br",
+      media: "/portfolio/mercado-livre.svg",
+    },
+    {
+      tag: "Sistema completo",
+      title: "AulaMarcada",
+      description:
+        "Sistema de agendamento para professores particulares: agenda, alunos, pagamentos e lembretes num lugar só.",
+      url: "https://aulamarcada.com",
+      address: "aulamarcada.com",
+      media: "/portfolio/aulamarcada.svg",
     },
   ] satisfies Project[],
+
+  levels: {
+    eyebrow: "O que fazemos",
+    title: "Um site do tamanho",
+    titleEmphasis: "do seu negócio.",
+    items: [
+      {
+        need: "site",
+        number: "01",
+        title: "Site da empresa",
+        description:
+          "Para aparecer no Google, passar confiança e receber contatos pelo WhatsApp.",
+        examples: "Padarias, oficinas, consultórios, escritórios.",
+        cta: "Quero um site",
+      },
+      {
+        need: "loja",
+        number: "02",
+        title: "Loja virtual",
+        description:
+          "Para vender online com a sua marca, sem depender só de marketplace e redes sociais.",
+        examples: "Roupas, acessórios, produtos artesanais, peças.",
+        cta: "Quero uma loja",
+      },
+      {
+        need: "sistema",
+        number: "03",
+        title: "Sistema sob medida",
+        description:
+          "Para organizar a operação: agenda, clientes, pedidos e financeiro, do jeito que a sua empresa funciona.",
+        examples: "Agendamentos, controle de pedidos, painéis internos.",
+        cta: "Quero um sistema",
+      },
+    ] satisfies Level[],
+  },
+
+  howItWorks: {
+    eyebrow: "Como funciona",
+    title: "Sem reunião infinita.",
+    titleEmphasis: "Sem burocracia.",
+    steps: [
+      {
+        number: "01",
+        title: "Você chama",
+        description: "Conta pelo WhatsApp o que a sua empresa precisa. Pode ser do seu jeito, sem termo técnico.",
+      },
+      {
+        number: "02",
+        title: "A gente mostra",
+        description: "Você recebe uma proposta direta, com preço e prazo. Sem letra miúda.",
+      },
+      {
+        number: "03",
+        title: "Seu site no ar",
+        description: "A gente entrega, coloca no ar e continua por perto para o que precisar.",
+      },
+    ] satisfies Step[],
+  },
+
+  about: {
+    eyebrow: "Quem somos",
+    title: "Prazer, somos",
+    titleEmphasis: "o Henrique e o Marcelo.",
+    subtitle:
+      "Não somos uma agência gigante. Somos dois desenvolvedores que respondem o WhatsApp, entendem o seu negócio e fazem o site com as próprias mãos.",
+  },
 
   founders: [
     {
       name: "Henrique",
-      role: "CEO & Business Architect",
+      role: "Cuida do negócio e de você",
       quote:
-        "Cada projeto é uma parceria. Nosso papel é traduzir ambição em estratégia e estratégia em resultado mensurável.",
-      education: "Administração, PUC '24",
+        "Antes de falar de tecnologia, eu quero entender como a sua empresa ganha dinheiro. O site tem que ajudar nisso.",
       photo: "/founders/henrique.svg",
     },
     {
       name: "Marcelo",
-      role: "CTO & Product Architect",
+      role: "Cuida do código",
       quote:
-        "Tecnologia boa é a que resolve dores reais de negócio. A inovação é o canal, não o objetivo.",
-      education: "Bacharel em Sistemas de Informação, FIAP 2023",
+        "Gosto de site rápido, bonito e que funciona no celular de qualquer cliente. Do simples ao complicado, eu resolvo.",
       photo: "/founders/marcelo.svg",
     },
   ] satisfies Founder[],
 
-  contactSection: {
-    title: "Vamos construir algo",
-    titleEmphasis: "incrível.",
+  quote: {
+    eyebrow: "Orçamento",
+    title: "Quanto custa o",
+    titleEmphasis: "seu",
+    titleEnd: "site?",
     subtitle:
-      "Preencha o formulário abaixo ou entre em contato direto via WhatsApp.",
-    fields: {
-      name: { label: "SEU NOME", placeholder: "Nome completo" },
-      email: { label: "E-MAIL PROFISSIONAL", placeholder: "email@empresa.com" },
-      message: {
-        label: "FALE DO PROJETO",
-        placeholder: "Descreva brevemente sua ideia ou necessidade...",
+      "Responda três perguntinhas e mande direto no nosso WhatsApp. A gente te responde com preço e prazo.",
+    steps: [
+      {
+        id: "business",
+        question: "Que tipo de negócio você tem?",
+        summaryLabel: "Tipo de negócio",
+        options: [
+          { id: "loja", label: "Loja" },
+          { id: "servico", label: "Serviço" },
+          { id: "comida", label: "Restaurante / Comida" },
+          { id: "saude", label: "Saúde / Beleza" },
+          { id: "outro", label: "Outro" },
+        ],
       },
+      {
+        id: "need",
+        question: "O que você precisa?",
+        summaryLabel: "O que preciso",
+        options: [
+          { id: "site", label: "Site simples" },
+          { id: "loja", label: "Loja virtual" },
+          { id: "sistema", label: "Sistema" },
+          { id: "nao-sei", label: "Não sei ainda" },
+        ],
+      },
+      {
+        id: "when",
+        question: "Pra quando?",
+        summaryLabel: "Pra quando",
+        options: [
+          { id: "logo", label: "O quanto antes" },
+          { id: "mes", label: "Este mês" },
+          { id: "sem-pressa", label: "Sem pressa" },
+        ],
+      },
+    ] satisfies QuoteStep[],
+    details: {
+      question: "Quer contar mais alguma coisa?",
+      placeholder: "Ex.: já tenho logo e fotos, quero aparecer no Google…",
+      summaryLabel: "Mais detalhes",
     },
-    submitLabel: "Solicitar Proposta Técnica",
-    whatsappPrompt: "Prefere conversar?",
-    whatsappLabel: "WhatsApp direto",
-    successMessage: "Abrimos o WhatsApp numa nova aba. Até já!",
+    summaryTitle: "Pronto! Sua mensagem vai assim:",
+    intro: "Olá! Vim pelo site da Play Software e quero saber quanto custa.",
+    nextLabel: "Continuar",
+    backLabel: "Voltar",
+    skipLabel: "Pular",
+    restartLabel: "Recomeçar",
+    submitLabel: "Receber meu orçamento no WhatsApp",
+    /** `{n}` e `{total}` são substituídos pelo componente. */
+    progressLabel: "Etapa {n} de {total}",
+    directPrompt: "Prefere só mandar um oi?",
+    directLabel: "Chamar no WhatsApp",
   },
 
   contact: {
@@ -309,14 +306,15 @@ export const site = {
   },
 
   footer: {
-    navTitle: "NAVEGAÇÃO",
-    contactTitle: "CONTATO",
+    navTitle: "Navegação",
+    contactTitle: "Contato",
+    whatsappLabel: "WhatsApp",
     links: [
-      { label: "Home", href: "#home" },
-      { label: "Serviços", href: "#servicos" },
-      { label: "Portfólio", href: "#portfolio" },
-      { label: "Sobre", href: "#sobre" },
-      { label: "Contato", href: "#contato" },
+      { label: "Trabalhos", href: "#trabalhos" },
+      { label: "O que fazemos", href: "#servicos" },
+      { label: "Como funciona", href: "#como-funciona" },
+      { label: "Quem somos", href: "#sobre" },
+      { label: "Orçamento", href: "#orcamento" },
     ] satisfies NavLink[],
     socials: [
       { icon: "github", label: "GitHub", url: "#" },
@@ -325,17 +323,24 @@ export const site = {
     ] satisfies SocialLink[],
   },
 
+  notFound: {
+    address: "playsoftware.dev/404",
+    title: "Essa página não existe.",
+    subtitle: "Mas o seu site pode existir. Volte para o início e veja o que a gente faz.",
+    cta: "Voltar para o início",
+  },
+
   seo: {
-    title: "Play Software — Software House Digital",
+    title: "Play Software — Sites e sistemas para pequenas e médias empresas",
     description:
-      "Software house especializada em SaaS, micro-SaaS e sistemas web sob medida. Transformamos ideias em produtos com rigor técnico e visão de negócio.",
+      "Dois devs que fazem sites, lojas virtuais e sistemas sob medida para pequenas e médias empresas. Sem burocracia, com preço justo. Peça seu orçamento pelo WhatsApp.",
     keywords: [
-      "software house",
-      "desenvolvimento de SaaS",
-      "micro-SaaS",
-      "MVP",
-      "sistemas web sob medida",
-      "desenvolvimento web",
+      "criação de sites",
+      "site para pequenas empresas",
+      "site para empresa",
+      "loja virtual",
+      "sistema sob medida",
+      "desenvolvedor de sites",
     ],
   },
 } as const;

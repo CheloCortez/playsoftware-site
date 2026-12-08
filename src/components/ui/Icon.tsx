@@ -1,19 +1,9 @@
 import {
   ArrowRight,
-  Code2,
   createLucideIcon,
   ExternalLink,
-  Globe,
-  Layers,
   Mail,
   MessageCircle,
-  Monitor,
-  RefreshCw,
-  Rocket,
-  Send,
-  Shield,
-  Target,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
@@ -57,17 +47,7 @@ const Instagram = createLucideIcon("instagram", [
 ]);
 
 const ICONS: Record<IconName, LucideIcon> = {
-  code: Code2,
-  layers: Layers,
-  rocket: Rocket,
-  monitor: Monitor,
-  globe: Globe,
-  refresh: RefreshCw,
-  target: Target,
-  zap: Zap,
-  shield: Shield,
   message: MessageCircle,
-  send: Send,
   mail: Mail,
   arrowRight: ArrowRight,
   externalLink: ExternalLink,
