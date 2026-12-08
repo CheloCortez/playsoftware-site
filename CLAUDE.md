@@ -91,7 +91,7 @@ e-mail, URL de rede social ou qualquer copy de conteúdo escrito diretamente no 
 se pegar digitando um texto direto num componente, pare e mova o valor para
 `src/content/site.ts` (crie um novo campo tipado se precisar). Isso vale mesmo para
 placeholders — os valores atuais de `site.contact.whatsapp`, `site.contact.email`,
-`site.projects[].url`/`address`, `site.footer.socials[].url` e `site.brand.url` **são** placeholders
+`site.founders[].linkedin`, `site.footer.socials[].url` e `site.brand.url` **são** placeholders
 documentados (ver `README.md`), e o padrão é que troca desses dados seja só editar
 `site.ts`, nunca procurar por strings espalhadas em componentes.
 
