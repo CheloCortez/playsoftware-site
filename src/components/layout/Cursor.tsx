@@ -4,18 +4,18 @@ import { useEffect, useRef, useState } from "react";
 
 const INTERACTIVE = "a, button, [role='button'], textarea, input, select, label";
 /** Quanto o anel anda em direção ao mouse a cada quadro de 60fps (0–1). */
-const FOLLOW = 0.28;
+const FOLLOW = 0.35;
 
 /**
- * Cursor em duas peças: um ponto que gruda no mouse (sem atraso nenhum) e um anel que segue
- * suave e cresce sobre links/botões. Tudo roda fora do React: as posições são escritas direto
- * no `transform` (só compositor, sem layout) num loop de requestAnimationFrame que para quando
- * o anel alcança o mouse. Só em mouse/trackpad (`pointer: fine`) e sem `prefers-reduced-motion`.
- * O cursor nativo continua visível.
+ * Círculo verde que segue o mouse e inverte as cores do que passa por baixo
+ * (`mix-blend-mode: difference`), crescendo sobre links/botões. Roda fora do React: a posição
+ * é escrita direto no `transform` num loop de requestAnimationFrame que para quando o círculo
+ * alcança o mouse; hover/clique só trocam `data-*` e o CSS faz a transição de escala.
+ * Só em mouse/trackpad (`pointer: fine`) e sem `prefers-reduced-motion`. O cursor nativo
+ * continua visível.
  */
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
-  const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,9 +28,8 @@ export function Cursor() {
 
   useEffect(() => {
     if (!enabled) return;
-    const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    if (!ring) return;
 
     const target = { x: -100, y: -100 };
     const pos = { x: -100, y: -100 };
@@ -62,13 +61,12 @@ export function Cursor() {
       if (e.pointerType !== "mouse") return;
       target.x = e.clientX;
       target.y = e.clientY;
-      place(dot, target.x, target.y);
       if (!shown) {
         shown = true;
         pos.x = target.x;
         pos.y = target.y;
         place(ring, pos.x, pos.y);
-        dot.dataset.visible = ring.dataset.visible = "true";
+        ring.dataset.visible = "true";
       }
       if (!frame) frame = requestAnimationFrame(loop);
     };
@@ -81,7 +79,7 @@ export function Cursor() {
     const onUp = () => (ring.dataset.press = "false");
     const onLeave = () => {
       shown = false;
-      dot.dataset.visible = ring.dataset.visible = "false";
+      ring.dataset.visible = "false";
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -102,13 +100,13 @@ export function Cursor() {
   if (!enabled) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70]">
-      <div ref={ringRef} data-visible="false" className="cursor-ring absolute left-0 top-0 will-change-transform">
-        <span />
-      </div>
-      <div ref={dotRef} data-visible="false" className="cursor-dot absolute left-0 top-0 will-change-transform">
-        <span />
-      </div>
+    <div
+      ref={ringRef}
+      aria-hidden="true"
+      data-visible="false"
+      className="cursor-ring pointer-events-none fixed left-0 top-0 z-[70] will-change-transform"
+    >
+      <span />
     </div>
   );
 }

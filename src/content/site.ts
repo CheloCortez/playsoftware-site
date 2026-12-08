@@ -11,7 +11,7 @@ export type IconName =
   | "instagram";
 
 export type NavLink = { label: string; href: string };
-export type MiniSiteKind = "institucional" | "loja" | "sistema";
+export type MiniSiteKind = "institucional" | "delivery" | "loja" | "ecommerce" | "plataforma" | "sistema";
 export type MiniSite = {
   kind: MiniSiteKind;
   /** Palavra que completa o título do hero ("Seu site novo, seja para uma …"). */
@@ -52,6 +52,8 @@ export type Level = {
   description: string;
   examples: string;
   cta: string;
+  /** Qual exemplo da vitrine do hero aparece no card ao passar o mouse. */
+  preview: MiniSiteKind;
 };
 export type Step = { number: string; title: string; description: string };
 export type Founder = {
@@ -113,6 +115,16 @@ export const site = {
         items: ["Cardápio", "Encomendas", "Como chegar"],
       },
       {
+        kind: "delivery",
+        word: "hamburgueria.",
+        address: "brasaburger.com.br",
+        tab: "Cardápio online",
+        action: "Pedir agora",
+        brandName: "Brasa Burger",
+        headline: "Smash na brasa, direto na sua casa.",
+        items: ["Smash duplo", "Bacon & cheddar", "Veggie", "Batata rústica"],
+      },
+      {
         kind: "loja",
         word: "loja de roupas.",
         address: "atelieluma.com.br",
@@ -121,6 +133,26 @@ export const site = {
         brandName: "Ateliê Luma",
         headline: "Coleção de verão",
         items: ["Vestidos", "Camisas", "Acessórios", "Calças"],
+      },
+      {
+        kind: "ecommerce",
+        word: "loja de tênis.",
+        address: "passolivre.store",
+        tab: "E-commerce",
+        action: "Adicionar ao carrinho",
+        brandName: "Passo Livre",
+        headline: "Corrida Leve 3",
+        items: ["37", "38", "39", "40", "41", "42"],
+      },
+      {
+        kind: "plataforma",
+        word: "startup de software.",
+        address: "fluxo.app",
+        tab: "Plataforma online",
+        action: "Teste grátis",
+        brandName: "Fluxo",
+        headline: "O financeiro da sua empresa no piloto automático.",
+        items: ["Básico", "Pro", "Empresa"],
       },
       {
         kind: "sistema",
@@ -208,6 +240,7 @@ export const site = {
           "Para aparecer no Google, passar confiança e receber contatos pelo WhatsApp.",
         examples: "Padarias, oficinas, consultórios, escritórios.",
         cta: "Quero um site",
+        preview: "institucional",
       },
       {
         need: "loja",
@@ -217,6 +250,7 @@ export const site = {
           "Para vender online com a sua marca, sem depender só de marketplace e redes sociais.",
         examples: "Roupas, acessórios, produtos artesanais, peças.",
         cta: "Quero uma loja",
+        preview: "ecommerce",
       },
       {
         need: "sistema",
@@ -226,6 +260,7 @@ export const site = {
           "Para organizar a operação: agenda, clientes, pedidos e financeiro, do jeito que a sua empresa funciona.",
         examples: "Agendamentos, controle de pedidos, painéis internos.",
         cta: "Quero um sistema",
+        preview: "sistema",
       },
     ] satisfies Level[],
   },
@@ -267,7 +302,7 @@ export const site = {
       name: "Henrique Valentino",
       role: "Cuida do negócio e de você",
       quote:
-        "Antes de falar de tecnologia, eu quero entender como a sua empresa ganha dinheiro. O site tem que ajudar nisso.",
+        "Cada projeto é uma parceria. Nosso papel é traduzir ambição em estratégia e estratégia em resultado mensurável.",
       photo: "/founders/henrique.webp",
       linkedin: "#",
     },
@@ -275,7 +310,7 @@ export const site = {
       name: "Marcelo Monteiro",
       role: "Cuida do código",
       quote:
-        "Gosto de site rápido, bonito e que funciona no celular de qualquer cliente. Do simples ao complicado, eu resolvo.",
+        "Tecnologia boa é a que resolve dores reais de negócio. A inovação é o canal, não o objetivo.",
       photo: "/founders/marcelo.webp",
       linkedin: "https://www.linkedin.com/in/marcelo-cortez-monteiro/",
     },

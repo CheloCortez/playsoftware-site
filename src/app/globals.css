@@ -95,49 +95,76 @@
     }
   }
 
-  /* Cursor custom (components/layout/Cursor.tsx). O JS só move o elemento externo; tamanho,
-     cor e visibilidade mudam por atributos data-*, com transição em CSS (só transform/opacity). */
-  .cursor-dot > span,
+  /* Cursor custom (components/layout/Cursor.tsx). O JS só move o elemento externo; o círculo
+     interno é desenhado no tamanho grande (56px) e reduzido por scale, para crescer nítido.
+     A cor invertida vem de mix-blend-mode no próprio elemento fixo (pequeno, barato). */
+  .cursor-ring {
+    mix-blend-mode: difference;
+  }
+
   .cursor-ring > span {
     position: absolute;
+    left: -28px;
+    top: -28px;
+    width: 56px;
+    height: 56px;
     border-radius: 9999px;
+    background: var(--color-accent);
     opacity: 0;
+    transform: scale(0.25);
     transition:
       opacity 0.2s ease,
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.25s ease,
-      border-color 0.25s ease;
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .cursor-dot > span {
-    left: -3px;
-    top: -3px;
-    width: 6px;
-    height: 6px;
-    background: var(--color-accent);
-  }
-
-  .cursor-ring > span {
-    left: -18px;
-    top: -18px;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgb(0 227 155 / 0.55);
-  }
-
-  .cursor-dot[data-visible="true"] > span,
   .cursor-ring[data-visible="true"] > span {
     opacity: 1;
   }
 
   .cursor-ring[data-hover="true"] > span {
-    transform: scale(1.65);
-    background-color: rgb(0 227 155 / 0.1);
-    border-color: rgb(0 227 155 / 0.8);
+    transform: scale(1);
   }
 
   .cursor-ring[data-press="true"] > span {
-    transform: scale(0.8);
+    transform: scale(0.18);
+  }
+
+  .cursor-ring[data-hover="true"][data-press="true"] > span {
+    transform: scale(0.85);
+  }
+
+  /* "O que fazemos" (Levels.tsx): luz que segue o mouse e os outros cards apagam no hover. */
+  .level-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(0 227 155 / 0.12),
+      transparent 60%
+    );
+    transition: opacity 0.3s ease;
+  }
+
+  .level-card:hover::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .levels-list:hover > .level-card:not(:hover) {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes level-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
 
   .container-page {

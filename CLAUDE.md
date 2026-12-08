@@ -160,7 +160,8 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
   bolinhas + barra de endereço; o corpo é `@container`, então o conteúdo pode escalar em
   `cqw`. Usado no hero (mini-sites), nos trabalhos (mídia dos projetos) e na 404.
 - **Uma ousadia só:** a janela do hero (inclinada, endireita com o scroll, troca sozinha
-  a cada `site.hero.cycleMs`, pausa no hover/toque, abas para escolher). O resto da página
+  a cada `site.hero.cycleMs` e **não para no hover** — pedido dos fundadores; só o foco de
+  teclado pausa; abas escolhem e a troca continua a partir dali). O resto da página
   é calmo — não espalhe animações de entrada por seção.
 - **Heading**: `text` + `emphasis` (verde, não itálico) + `end` opcional.
 - **Botões**: pill (`rounded-full`), `min-h-12`; primário `bg-accent text-bg`.
@@ -171,9 +172,11 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
 - Nada de `backdrop-filter`, `mix-blend-mode` ou animação de `filter: blur()` em elementos
   grandes/fixos: custam um repaint por quadro de rolagem. A navbar usa fundo sólido.
 - Só anime `transform` e `opacity`; elementos animados por scroll levam `will-change-transform`.
-- O `Cursor` não usa estado React por movimento: o ponto e o anel são movidos por
+- O `Cursor` não usa estado React por movimento: o círculo é movido por
   `requestAnimationFrame` escrevendo `transform` direto; hover/clique mudam `data-*` e o CSS
-  (`.cursor-ring`/`.cursor-dot` em `globals.css`) faz a transição.
+  (`.cursor-ring` em `globals.css`) faz a transição. Ele é a **única** exceção à regra do
+  `mix-blend-mode` (inverte as cores sob o mouse, pedido dos fundadores) — é um elemento
+  pequeno, então o custo é baixo.
 - Avalie fluidez no build de produção (`npm run build && npm start`); o `next dev` é bem
   mais lento e engana.
 

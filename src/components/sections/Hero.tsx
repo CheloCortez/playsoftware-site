@@ -20,10 +20,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { miniSites, cycleMs } = site.hero;
-  const { index, pause, resume, pauseFor, select } = useAutoCycle(
-    miniSites.length,
-    cycleMs,
-  );
+  const { index, pause, resume, select } = useAutoCycle(miniSites.length, cycleMs);
   const current = miniSites[index]!;
   const reduce = useReducedMotion();
 
@@ -98,7 +95,11 @@ export function Hero() {
       >
         <div
           className="mx-auto max-w-5xl"
-          onFocus={pause}
+          onFocus={(e) => {
+            // Só o foco de teclado pausa; o clique numa aba também foca o botão, e aí a
+            // troca deve continuar a partir do site escolhido.
+            if ((e.target as Element).matches(":focus-visible")) pause();
+          }}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null))
               resume();
@@ -107,9 +108,6 @@ export function Hero() {
           <motion.div
             style={{ rotateX, scale, transformOrigin: "50% 0%" }}
             className="will-change-transform"
-            onPointerEnter={(e) => e.pointerType === "mouse" && pause()}
-            onPointerLeave={(e) => e.pointerType === "mouse" && resume()}
-            onPointerDown={(e) => e.pointerType !== "mouse" && pauseFor(6000)}
           >
             <BrowserWindow
               address={
@@ -147,7 +145,7 @@ export function Hero() {
           <div
             role="group"
             aria-label={site.hero.tabsLabel}
-            className="mt-5 flex justify-center gap-1.5 sm:gap-2"
+            className="mt-5 flex flex-wrap justify-center gap-1.5 sm:gap-2"
           >
             {miniSites.map((m, i) => (
               <button

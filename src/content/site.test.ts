@@ -13,7 +13,14 @@ function allStrings(value: unknown): string[] {
 
 describe("conteúdo do site", () => {
   it("tem as quantidades esperadas de itens em cada seção", () => {
-    expect(site.hero.miniSites.map((m) => m.kind)).toEqual(["institucional", "loja", "sistema"]);
+    expect(site.hero.miniSites.map((m) => m.kind)).toEqual([
+      "institucional",
+      "delivery",
+      "loja",
+      "ecommerce",
+      "plataforma",
+      "sistema",
+    ]);
     expect(site.projects).toHaveLength(5);
     expect(site.levels.items.map((l) => l.need)).toEqual(["site", "loja", "sistema"]);
     expect(site.howItWorks.steps.map((s) => s.number)).toEqual(["01", "02", "03"]);
@@ -83,6 +90,19 @@ describe("conteúdo do site", () => {
     for (const p of site.projects.filter((p) => p.confidential)) {
       expect(p.url).toBe("#");
     }
+  });
+
+  it("não repete palavra, endereço nem aba entre os exemplos da vitrine", () => {
+    for (const campo of ["word", "address", "tab"] as const) {
+      const valores = site.hero.miniSites.map((m) => m[campo]);
+      expect(new Set(valores).size, campo).toBe(valores.length);
+    }
+  });
+
+  it("mostra em cada nível a prévia de um exemplo que existe na vitrine", () => {
+    const kinds = site.hero.miniSites.map((m) => m.kind);
+    expect(site.levels.items.map((l) => l.preview)).toEqual(["institucional", "ecommerce", "sistema"]);
+    for (const l of site.levels.items) expect(kinds).toContain(l.preview);
   });
 
   it("aponta o CTA principal e o flutuante para o orçamento", () => {
