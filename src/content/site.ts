@@ -126,6 +126,8 @@ export const site = {
     subtitle:
       "Cada projeto resolveu um problema diferente: aparecer no Google, vender online ou organizar a operação inteira.",
     linkLabel: "Ver site",
+    /** `{title}` é substituído pelo nome do projeto. */
+    mediaAlt: "Tela do projeto {title}",
   },
 
   projects: [
