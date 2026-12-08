@@ -1,6 +1,7 @@
 import type { NeedId, QuoteStep } from "@/lib/quote";
 
 export type IconName =
+  | "lock"
   | "message"
   | "mail"
   | "arrowRight"
@@ -33,9 +34,17 @@ export type Project = {
   url: string;
   /** Endereço mostrado na barra da janela de navegador. */
   address: string;
-  /** Imagem ou vídeo (.mp4/.webm) em /public. */
-  media: string;
-};
+} & (
+  | {
+      /** Imagem ou vídeo (.mp4/.webm) em /public. */
+      media: string;
+      confidential?: false;
+    }
+  | {
+      /** Projeto sob confidencialidade: sem link e sem tela real (mostra um painel ilustrado borrado). */
+      confidential: true;
+    }
+);
 export type Level = {
   need: Exclude<NeedId, "nao-sei">;
   number: string;
@@ -45,7 +54,14 @@ export type Level = {
   cta: string;
 };
 export type Step = { number: string; title: string; description: string };
-export type Founder = { name: string; role: string; quote: string; photo: string };
+export type Founder = {
+  name: string;
+  role: string;
+  quote: string;
+  photo: string;
+  /** "#" = sem link (não é renderizado). */
+  linkedin: string;
+};
 export type SocialLink = { icon: IconName; label: string; url: string };
 
 export const site = {
@@ -126,6 +142,7 @@ export const site = {
     subtitle:
       "Cada projeto resolveu um problema diferente: aparecer no Google, vender online ou organizar a operação inteira.",
     linkLabel: "Ver site",
+    confidentialLabel: "Projeto confidencial",
     /** `{title}` é substituído pelo nome do projeto. */
     mediaAlt: "Tela do projeto {title}",
   },
@@ -135,28 +152,28 @@ export const site = {
       tag: "Site institucional",
       title: "TSTECK Equipamentos",
       description:
-        "Site para uma empresa de equipamentos industriais passar solidez e ser encontrada por novos clientes.",
-      url: "#",
-      address: "tsteck.com.br",
-      media: "/portfolio/tsteck.svg",
+        "Site para uma empresa de equipamentos para obras passar solidez e receber pedidos de orçamento de todo o Brasil.",
+      url: "https://tsteckequipamentos.com.br/",
+      address: "tsteckequipamentos.com.br",
+      media: "/portfolio/tsteck.webp",
     },
     {
-      tag: "Loja virtual · marca",
+      tag: "Site · escola e marca",
       title: "Vortex Patins",
       description:
-        "Loja de uma marca de patins com identidade forte, para vender direto ao cliente sem depender de marketplace.",
-      url: "#",
-      address: "vortexpatins.com.br",
-      media: "/portfolio/vortex.svg",
+        "Site de uma escola e marca de patinação artística, com identidade forte e contato direto pelo WhatsApp.",
+      url: "https://escolavortex.com.br/",
+      address: "escolavortex.com.br",
+      media: "/portfolio/vortex.webp",
     },
     {
-      tag: "Operação de vendas",
-      title: "Site Mercado Livre",
+      tag: "Site · empresa de tecnologia",
+      title: "Lemontech",
       description:
-        "Site para uma operação de vendas online, rápido e pensado para quem compra pelo celular.",
-      url: "#",
-      address: "loja-mercadolivre.com.br",
-      media: "/portfolio/mercado-livre.svg",
+        "Site de uma empresa de gestão de viagens e despesas corporativas, feito para apresentar a solução e gerar contatos.",
+      url: "https://lemontech.com.br/",
+      address: "lemontech.com.br",
+      media: "/portfolio/lemontech.webp",
     },
     {
       tag: "Sistema completo",
@@ -165,7 +182,16 @@ export const site = {
         "Sistema de agendamento para professores particulares: agenda, alunos, pagamentos e lembretes num lugar só.",
       url: "https://aulamarcada.com",
       address: "aulamarcada.com",
-      media: "/portfolio/aulamarcada.svg",
+      media: "/portfolio/aulamarcada.webp",
+    },
+    {
+      tag: "Sistema sob medida · confidencial",
+      title: "Meli Warehouse",
+      description:
+        "Gestão de docas feita em parceria com o Mercado Livre: mais de 200 docas em tempo real e chamada de motoristas pelo WhatsApp.",
+      url: "#",
+      address: "projeto confidencial",
+      confidential: true,
     },
   ] satisfies Project[],
 
@@ -231,24 +257,27 @@ export const site = {
     eyebrow: "Quem somos",
     title: "Prazer, somos",
     titleEmphasis: "o Henrique e o Marcelo.",
+    linkedinLabel: "LinkedIn de {name}",
     subtitle:
       "Não somos uma agência gigante. Somos dois desenvolvedores que respondem o WhatsApp, entendem o seu negócio e fazem o site com as próprias mãos.",
   },
 
   founders: [
     {
-      name: "Henrique",
+      name: "Henrique Valentino",
       role: "Cuida do negócio e de você",
       quote:
         "Antes de falar de tecnologia, eu quero entender como a sua empresa ganha dinheiro. O site tem que ajudar nisso.",
-      photo: "/founders/henrique.svg",
+      photo: "/founders/henrique.webp",
+      linkedin: "#",
     },
     {
-      name: "Marcelo",
+      name: "Marcelo Monteiro",
       role: "Cuida do código",
       quote:
         "Gosto de site rápido, bonito e que funciona no celular de qualquer cliente. Do simples ao complicado, eu resolvo.",
-      photo: "/founders/marcelo.svg",
+      photo: "/founders/marcelo.webp",
+      linkedin: "https://www.linkedin.com/in/marcelo-cortez-monteiro/",
     },
   ] satisfies Founder[],
 

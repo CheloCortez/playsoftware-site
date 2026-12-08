@@ -9,7 +9,7 @@ import { QUOTE_PRESELECT_EVENT, type QuotePreselectDetail } from "@/lib/quote";
 import { cn } from "@/lib/cn";
 
 /** Degraus do desktop: cada nível sobe um pouco mais que o anterior (simples → completo). */
-const STEP_OFFSET = ["lg:mt-32", "lg:mt-16", "lg:mt-0"];
+const STEP_OFFSET = ["lg:mt-20", "lg:mt-10", "lg:mt-0"];
 
 export function Levels() {
   const { levels } = site;
@@ -18,15 +18,15 @@ export function Levels() {
     <Section id="servicos" labelledBy="servicos-title" alt>
       <div className="max-w-3xl">
         <Eyebrow>{levels.eyebrow}</Eyebrow>
-        <Heading id="servicos-title" text={levels.title} emphasis={levels.titleEmphasis} className="mt-4" />
+        <Heading id="servicos-title" text={levels.title} emphasis={levels.titleEmphasis} className="mt-3" />
       </div>
 
-      <ol className="mt-14 grid gap-5 md:grid-cols-3 lg:mt-10 lg:items-start">
+      <ol className="mt-10 grid gap-4 md:grid-cols-3 lg:mt-6 lg:items-start">
         {levels.items.map((level, i) => (
           <li
             key={level.need}
             className={cn(
-              "flex flex-col rounded-2xl border border-border bg-surface p-7 lg:p-8",
+              "flex flex-col rounded-2xl border border-border bg-surface p-6 lg:p-7",
               STEP_OFFSET[i],
             )}
           >
@@ -38,7 +38,7 @@ export function Levels() {
                 />
               ))}
             </div>
-            <span className="mt-6 font-mono text-sm text-muted">{level.number}</span>
+            <span className="mt-5 font-mono text-sm text-muted">{level.number}</span>
             <h3 className="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-[-0.03em]">
               {level.title}
             </h3>
@@ -53,7 +53,7 @@ export function Levels() {
                   }),
                 )
               }
-              className="group mt-7 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-accent"
+              className="group mt-5 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-accent"
             >
               {level.cta}
               <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-1" />

@@ -107,7 +107,7 @@ export function QuoteWizard() {
     "text-[1.625rem] font-extrabold leading-tight tracking-[-0.03em] outline-none md:text-3xl";
 
   return (
-    <div className="rounded-3xl border border-border-soft bg-surface p-6 shadow-[0_40px_120px_-40px_rgb(0_227_155/0.25)] md:p-10">
+    <div className="rounded-3xl border border-border-soft bg-surface p-6 shadow-[0_30px_80px_-40px_rgb(0_227_155/0.25)] md:p-8">
       {step < SUMMARY_STEP ? (
         <div className="mb-8 flex items-center gap-4">
           <div className="flex flex-1 gap-1.5" aria-hidden="true">

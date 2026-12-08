@@ -12,8 +12,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-bg-alt">
-      <div className="container-page py-14 md:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container-page py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-[15px] leading-relaxed text-muted">{site.brand.tagline}</p>
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-14 border-t border-border pt-6 text-xs text-muted">
+        <p className="mt-10 border-t border-border pt-6 text-xs text-muted">
           {site.brand.copyright}
         </p>
       </div>

@@ -14,11 +14,11 @@ export function HowItWorks() {
           id="como-funciona-title"
           text={howItWorks.title}
           emphasis={howItWorks.titleEmphasis}
-          className="mt-4"
+          className="mt-3"
         />
       </div>
 
-      <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+      <ol className="relative mt-10 grid gap-8 md:grid-cols-3 md:gap-8">
         <span
           aria-hidden="true"
           className="absolute left-[1.15rem] top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-accent via-border to-border md:left-0 md:top-[1.15rem] md:h-px md:w-full md:bg-gradient-to-r"

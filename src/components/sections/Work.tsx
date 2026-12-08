@@ -15,11 +15,28 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { mediaKind } from "@/lib/media";
+import { MiniSite } from "@/components/sections/hero/MiniSite";
 import { cn } from "@/lib/cn";
 
 const altFor = (p: Project) => site.work.mediaAlt.replace("{title}", p.title);
 
 function ProjectMedia({ project, priority }: { project: Project; priority: boolean }) {
+  if (project.confidential) {
+    // Sem tela real: o painel ilustrado do hero, borrado, com o selo de confidencial.
+    return (
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 scale-105 blur-[6px]">
+          <MiniSite data={site.hero.miniSites[2]} />
+        </div>
+        <div className="absolute inset-0 grid place-items-center bg-bg/30">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-bg/85 px-4 py-2 font-mono text-sm text-text">
+            <Icon name="lock" className="size-4 text-accent" />
+            {site.work.confidentialLabel}
+          </span>
+        </div>
+      </div>
+    );
+  }
   if (mediaKind(project.media) === "video") {
     return (
       <video
@@ -30,7 +47,7 @@ function ProjectMedia({ project, priority }: { project: Project; priority: boole
         playsInline
         preload="metadata"
         aria-label={altFor(project)}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 size-full object-cover object-left-top"
       />
     );
   }
@@ -41,7 +58,7 @@ function ProjectMedia({ project, priority }: { project: Project; priority: boole
       fill
       sizes="(min-width: 1024px) 60vw, 100vw"
       priority={priority}
-      className="object-cover"
+      className="object-cover object-left-top"
     />
   );
 }
@@ -105,7 +122,7 @@ function PinnedShowcase() {
   const current = projects[active]!;
 
   return (
-    <div ref={trackRef} className="relative hidden lg:block" style={{ height: `${projects.length * 85}vh` }}>
+    <div ref={trackRef} className="relative hidden lg:block" style={{ height: `${projects.length * 65}vh` }}>
       <div className="sticky top-0 flex h-screen items-center">
         <div className="container-page grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-16">
           <ol className="relative flex flex-col gap-2 border-l border-border pl-8">
@@ -133,7 +150,7 @@ function PinnedShowcase() {
             ))}
           </ol>
 
-          <BrowserWindow address={<TypedAddress text={current.address} />} bodyClassName="aspect-[16/10]">
+          <BrowserWindow address={<TypedAddress text={current.address} />} bodyClassName="aspect-[11/5]">
             <AnimatePresence initial={false}>
               <motion.div
                 key={current.title}
@@ -156,10 +173,10 @@ function PinnedShowcase() {
 /** Celular e tablet: uma janela por projeto, em lista. */
 function StackedList() {
   return (
-    <ol className="container-page flex flex-col gap-14 lg:hidden">
+    <ol className="container-page flex flex-col gap-10 lg:hidden">
       {site.projects.map((p) => (
         <li key={p.title}>
-          <BrowserWindow address={p.address} bodyClassName="aspect-[16/10]">
+          <BrowserWindow address={p.address} bodyClassName="aspect-[11/5]">
             <ProjectMedia project={p} priority={false} />
           </BrowserWindow>
           <p className="mt-5 font-mono text-sm text-accent">{p.tag}</p>
@@ -174,15 +191,15 @@ function StackedList() {
 
 export function Work() {
   return (
-    <section id="trabalhos" aria-labelledby="trabalhos-title" className="bg-bg pb-20 pt-20 md:pb-28 md:pt-28 lg:pb-0 lg:pt-36">
+    <section id="trabalhos" aria-labelledby="trabalhos-title" className="bg-bg pb-16 pt-16 md:pb-20 md:pt-20 lg:pb-0 lg:pt-24">
       <div className="container-page">
         <div className="max-w-3xl">
           <Eyebrow>{site.work.eyebrow}</Eyebrow>
-          <Heading id="trabalhos-title" text={site.work.title} emphasis={site.work.titleEmphasis} className="mt-4" />
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">{site.work.subtitle}</p>
+          <Heading id="trabalhos-title" text={site.work.title} emphasis={site.work.titleEmphasis} className="mt-3" />
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{site.work.subtitle}</p>
         </div>
       </div>
-      <div className="mt-14 lg:mt-0">
+      <div className="mt-10 lg:mt-0">
         <PinnedShowcase />
         <StackedList />
       </div>

@@ -86,12 +86,58 @@
 
   .marquee-track {
     animation: marquee 32s linear infinite;
+    will-change: transform;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .marquee-track {
       animation: none;
     }
+  }
+
+  /* Cursor custom (components/layout/Cursor.tsx). O JS só move o elemento externo; tamanho,
+     cor e visibilidade mudam por atributos data-*, com transição em CSS (só transform/opacity). */
+  .cursor-dot > span,
+  .cursor-ring > span {
+    position: absolute;
+    border-radius: 9999px;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .cursor-dot > span {
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+  }
+
+  .cursor-ring > span {
+    left: -18px;
+    top: -18px;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgb(0 227 155 / 0.55);
+  }
+
+  .cursor-dot[data-visible="true"] > span,
+  .cursor-ring[data-visible="true"] > span {
+    opacity: 1;
+  }
+
+  .cursor-ring[data-hover="true"] > span {
+    transform: scale(1.65);
+    background-color: rgb(0 227 155 / 0.1);
+    border-color: rgb(0 227 155 / 0.8);
+  }
+
+  .cursor-ring[data-press="true"] > span {
+    transform: scale(0.8);
   }
 
   .container-page {

@@ -39,21 +39,21 @@ export function Hero() {
   const slide = reduce
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : {
-        initial: { opacity: 0, y: "0.6em", filter: "blur(6px)" },
-        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-        exit: { opacity: 0, y: "-0.6em", filter: "blur(6px)" },
+        initial: { opacity: 0, y: "0.7em" },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: "-0.7em" },
       };
 
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="bg-hero relative overflow-hidden pt-28 md:pt-36"
+      className="bg-hero relative overflow-hidden pt-24 md:pt-28"
     >
       <div className="container-page text-center">
         <h1
           id="hero-title"
-          className="mx-auto max-w-5xl text-[clamp(2.6rem,8.4vw,6.5rem)] font-black leading-[0.95] tracking-[-0.05em] text-balance"
+          className="mx-auto max-w-5xl text-[clamp(2.375rem,5.6vw,4.5rem)] font-black leading-[0.98] tracking-[-0.045em] text-balance"
         >
           {site.hero.titleLead}{" "}
           <span className="relative block h-[1.05em] overflow-hidden text-accent">
@@ -70,11 +70,11 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted md:text-lg">
+        <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-muted">
           {site.hero.subtitle}
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button
             href={site.navCta.href}
             icon="arrowRight"
@@ -94,7 +94,7 @@ export function Hero() {
 
       <div
         ref={stageRef}
-        className="container-page mt-14 md:mt-20 [perspective:1400px]"
+        className="container-page mt-10 md:mt-12 [perspective:1400px]"
       >
         <div
           className="mx-auto max-w-5xl"
@@ -106,6 +106,7 @@ export function Hero() {
         >
           <motion.div
             style={{ rotateX, scale, transformOrigin: "50% 0%" }}
+            className="will-change-transform"
             onPointerEnter={(e) => e.pointerType === "mouse" && pause()}
             onPointerLeave={(e) => e.pointerType === "mouse" && resume()}
             onPointerDown={(e) => e.pointerType !== "mouse" && pauseFor(6000)}
@@ -129,7 +130,7 @@ export function Hero() {
               <AnimatePresence initial={false}>
                 <motion.div
                   key={current.kind}
-                  className="absolute inset-0"
+                  className="absolute inset-0 will-change-[opacity,transform]"
                   initial={
                     reduce ? { opacity: 0 } : { opacity: 0, scale: 1.04 }
                   }
@@ -171,7 +172,7 @@ export function Hero() {
       <Marquee
         items={site.projects.map((p) => p.title)}
         label={site.hero.marqueeLabel}
-        className="mt-16 border-y border-border py-6 md:mt-24 md:py-8"
+        className="mt-12 border-y border-border py-5 md:mt-16 md:py-6"
       />
     </section>
   );

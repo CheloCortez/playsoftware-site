@@ -9,8 +9,8 @@ export function QuoteSection() {
   const { quote } = site;
 
   return (
-    <section id="orcamento" aria-labelledby="orcamento-title" className="bg-hero relative py-20 md:py-28 lg:py-36">
-      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <section id="orcamento" aria-labelledby="orcamento-title" className="bg-hero relative py-16 md:py-20 lg:py-24">
+      <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="lg:pt-6">
           <Eyebrow>{quote.eyebrow}</Eyebrow>
           <Heading
@@ -18,10 +18,10 @@ export function QuoteSection() {
             text={quote.title}
             emphasis={quote.titleEmphasis}
             end={quote.titleEnd}
-            className="mt-4"
+            className="mt-3"
           />
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted">{quote.subtitle}</p>
-          <p className="mt-10 text-[15px] text-muted">
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">{quote.subtitle}</p>
+          <p className="mt-6 text-[15px] text-muted">
             {quote.directPrompt}{" "}
             <a
               href={buildWhatsappLink(site.contact.whatsapp)}

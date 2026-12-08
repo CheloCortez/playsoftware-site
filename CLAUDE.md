@@ -61,8 +61,8 @@ src/
     quote.ts            # tipos do orçamento, buildQuoteMessage, evento de pré-seleção (+ testes)
     media.ts            # mediaKind: vídeo (.mp4/.webm) ou imagem (+ testes)
 public/
-  portfolio/            # mídias dos projetos (hoje SVGs placeholder; aceita .mp4/.webm)
-  founders/             # fotos dos fundadores (hoje SVGs placeholder)
+  portfolio/            # capturas reais dos projetos em WebP (aceita .mp4/.webm)
+  founders/             # fotos dos fundadores em WebP
 scripts/
   shot.sh               # screenshots headless para auditoria responsiva (leia os
                         #   comentários do topo: este Chrome tem armadilhas)
@@ -165,6 +165,17 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
 - **Heading**: `text` + `emphasis` (verde, não itálico) + `end` opcional.
 - **Botões**: pill (`rounded-full`), `min-h-12`; primário `bg-accent text-bg`.
 - **Seções**: `py-20 md:py-28 lg:py-36`, alternando `bg-bg`/`bg-bg-alt`.
+
+### Fluidez (pouco custo de GPU)
+
+- Nada de `backdrop-filter`, `mix-blend-mode` ou animação de `filter: blur()` em elementos
+  grandes/fixos: custam um repaint por quadro de rolagem. A navbar usa fundo sólido.
+- Só anime `transform` e `opacity`; elementos animados por scroll levam `will-change-transform`.
+- O `Cursor` não usa estado React por movimento: o ponto e o anel são movidos por
+  `requestAnimationFrame` escrevendo `transform` direto; hover/clique mudam `data-*` e o CSS
+  (`.cursor-ring`/`.cursor-dot` em `globals.css`) faz a transição.
+- Avalie fluidez no build de produção (`npm run build && npm start`); o `next dev` é bem
+  mais lento e engana.
 
 ### Regra de animação: o servidor já mostra tudo
 

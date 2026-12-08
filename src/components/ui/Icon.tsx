@@ -2,6 +2,7 @@ import {
   ArrowRight,
   createLucideIcon,
   ExternalLink,
+  Lock,
   Mail,
   MessageCircle,
   type LucideIcon,
@@ -47,6 +48,7 @@ const Instagram = createLucideIcon("instagram", [
 ]);
 
 const ICONS: Record<IconName, LucideIcon> = {
+  lock: Lock,
   message: MessageCircle,
   mail: Mail,
   arrowRight: ArrowRight,

@@ -56,14 +56,13 @@ tocados.
 
 ### Imagens
 
-- **Trabalhos:** `public/portfolio/` — hoje contém SVGs placeholder (`tsteck.svg`,
-  `aulamarcada.svg`, `mercado-livre.svg`, `vortex.svg`). Cada projeto aceita **imagem ou
+- **Trabalhos:** `public/portfolio/` — capturas reais em WebP (vindas do site anterior).
+  Cada projeto aceita **imagem ou
   vídeo**: coloque o arquivo em `public/portfolio/` e aponte o campo `media` do projeto em
   `site.projects`. Arquivos `.mp4`/`.webm` viram vídeo mudo em loop automaticamente
-  (`src/lib/media.ts`); o resto vira imagem. Proporção ideal: 16:10 (é a janela de
-  navegador onde a mídia aparece).
-- **Fundadores:** `public/founders/` — mesma lógica, com os campos `photo` em
-  `site.founders`.
+  (`src/lib/media.ts`); o resto vira imagem. Proporção da janela: 11:5 (as
+  capturas são cortadas a partir do canto superior esquerdo).
+- **Fundadores:** `public/founders/` (WebP, ~480px) — campos `photo` em `site.founders`.
 
 ### Pendências conhecidas (placeholders a substituir com o cliente)
 
@@ -74,8 +73,8 @@ funcionamento ou o deploy. Quando os dados reais estiverem disponíveis, atualiz
 |---|---|---|
 | WhatsApp (só dígitos, com DDI) | `site.contact.whatsapp` | `5511999999999` |
 | E-mail | `site.contact.email` | `contato@playsoftware.dev` |
-| URL de cada projeto | `site.projects[].url` | `#` em 3 projetos (AulaMarcada já tem a URL real) — com `#`, o link "Ver site" não aparece |
-| Endereço mostrado na barra da janela de cada projeto | `site.projects[].address` | `tsteck.com.br`, `vortexpatins.com.br`, `loja-mercadolivre.com.br` são palpites — conferir |
+| Projetos confidenciais | `site.projects[]` com `confidential: true` | Meli Warehouse — sem link e com painel ilustrado borrado no lugar da tela |
+| LinkedIn do Henrique | `site.founders[0].linkedin` | `#` (com `#`, o ícone não aparece) |
 | URLs de GitHub / LinkedIn / Instagram | `site.footer.socials[].url` | `#` (os 3 — o rodapé já esconde automaticamente qualquer social cuja URL seja `#`) |
 
 O link de WhatsApp é normalizado (só dígitos) tanto no botão final do orçamento quanto nos

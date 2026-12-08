@@ -35,7 +35,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
         scrolled || menuOpen
-          ? "border-b border-border bg-bg/85 backdrop-blur-md"
+          ? "border-b border-border bg-bg"
           : "border-b border-transparent",
       )}
     >

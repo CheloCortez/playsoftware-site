@@ -21,8 +21,8 @@ export function Heading({
 }) {
   const size =
     Tag === "h1"
-      ? "text-[clamp(2.5rem,8vw,5.25rem)]"
-      : "text-[clamp(2.125rem,5.5vw,4rem)]";
+      ? "text-[clamp(2.375rem,5.6vw,4.5rem)]"
+      : "text-[clamp(2rem,4.4vw,3.25rem)]";
 
   return (
     <Tag

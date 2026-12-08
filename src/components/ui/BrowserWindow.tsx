@@ -19,7 +19,7 @@ export function BrowserWindow({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border-soft bg-surface shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)] md:rounded-2xl",
+        "overflow-hidden rounded-xl border border-border-soft bg-surface shadow-[0_30px_70px_-30px_rgb(0_0_0/0.75)] md:rounded-2xl",
         className,
       )}
     >

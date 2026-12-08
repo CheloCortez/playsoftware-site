@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { site } from "@/content/site";
+import { site, type Project } from "@/content/site";
 
 /** Junta todas as strings de um valor (objeto/array aninhado). */
 function allStrings(value: unknown): string[] {
@@ -12,7 +14,7 @@ function allStrings(value: unknown): string[] {
 describe("conteúdo do site", () => {
   it("tem as quantidades esperadas de itens em cada seção", () => {
     expect(site.hero.miniSites.map((m) => m.kind)).toEqual(["institucional", "loja", "sistema"]);
-    expect(site.projects).toHaveLength(4);
+    expect(site.projects).toHaveLength(5);
     expect(site.levels.items.map((l) => l.need)).toEqual(["site", "loja", "sistema"]);
     expect(site.howItWorks.steps.map((s) => s.number)).toEqual(["01", "02", "03"]);
     expect(site.founders).toHaveLength(2);
@@ -61,9 +63,26 @@ describe("conteúdo do site", () => {
     expect(site.projects.map((p) => p.title)).toEqual([
       "TSTECK Equipamentos",
       "Vortex Patins",
-      "Site Mercado Livre",
+      "Lemontech",
       "AulaMarcada",
+      "Meli Warehouse",
     ]);
+  });
+
+  it("aponta cada mídia de projeto e foto de fundador para um arquivo que existe em public/", () => {
+    const arquivos = [
+      ...(site.projects as readonly Project[]).flatMap((p) => (p.confidential ? [] : [p.media])),
+      ...site.founders.map((f) => f.photo),
+    ];
+    for (const arquivo of arquivos) {
+      expect(existsSync(path.join(process.cwd(), "public", arquivo)), arquivo).toBe(true);
+    }
+  });
+
+  it("não tem link público em projeto confidencial", () => {
+    for (const p of site.projects.filter((p) => p.confidential)) {
+      expect(p.url).toBe("#");
+    }
   });
 
   it("aponta o CTA principal e o flutuante para o orçamento", () => {
