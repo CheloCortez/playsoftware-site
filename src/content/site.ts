@@ -17,6 +17,10 @@ export type MiniSite = {
   word: string;
   /** Endereço fictício mostrado na barra da janela. */
   address: string;
+  /** Rótulo do botão que seleciona este mini-site embaixo da janela. */
+  tab: string;
+  /** Rótulo do botão de ação dentro do mini-site ilustrado. */
+  action: string;
   brandName: string;
   headline: string;
   items: readonly string[];
@@ -78,12 +82,16 @@ export const site = {
     subtitle:
       "Do site simples ao sistema completo. Feito por dois devs, sem burocracia e com preço que cabe no seu negócio.",
     secondaryCta: { label: "Ver trabalhos reais", href: "#trabalhos" },
+    tabsLabel: "Tipo de site mostrado na janela",
+    marqueeLabel: "Clientes",
     cycleMs: 3000,
     miniSites: [
       {
         kind: "institucional",
         word: "padaria.",
         address: "padariadonarosa.com.br",
+        tab: "Site da empresa",
+        action: "Fazer encomenda",
         brandName: "Padaria Dona Rosa",
         headline: "Pão quentinho desde 1987.",
         items: ["Cardápio", "Encomendas", "Como chegar"],
@@ -92,6 +100,8 @@ export const site = {
         kind: "loja",
         word: "loja de roupas.",
         address: "atelieluma.com.br",
+        tab: "Loja virtual",
+        action: "Comprar",
         brandName: "Ateliê Luma",
         headline: "Coleção de verão",
         items: ["Vestidos", "Camisas", "Acessórios", "Calças"],
@@ -100,6 +110,8 @@ export const site = {
         kind: "sistema",
         word: "clínica inteira.",
         address: "app.clinicavida.com.br",
+        tab: "Sistema",
+        action: "Novo agendamento",
         brandName: "Clínica Vida",
         headline: "Agenda de hoje",
         items: ["Agenda", "Pacientes", "Financeiro", "Relatórios"],
@@ -108,7 +120,7 @@ export const site = {
   },
 
   work: {
-    eyebrow: "Trabalhos reais · já estão no ar",
+    eyebrow: "Trabalhos reais, já no ar",
     title: "Do mais simples ao",
     titleEmphasis: "mais completo.",
     subtitle:

@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/layout/Logo";
 import { buildWhatsappLink } from "@/lib/whatsapp";
 
-const titleClass = "font-mono text-xs uppercase tracking-[0.18em] text-muted";
+const titleClass = "text-sm font-semibold text-muted";
 const linkClass =
   "inline-flex min-h-11 items-center gap-2 text-[15px] text-text/80 transition-colors hover:text-accent";
 
