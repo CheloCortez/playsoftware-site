@@ -77,6 +77,16 @@
     animation: logo-blink 1.06s steps(1) infinite;
   }
 
+  /* Mini-site "ecommerce" do hero: o tênis flutua e a sombra acompanha (só transform/opacity). */
+  @keyframes passo-flutua {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.55em); }
+  }
+  @keyframes passo-sombra {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(0.88); opacity: 0.75; }
+  }
+
   /* Faixa de clientes: a trilha tem a lista duas vezes, então -50% fecha o loop. */
   @keyframes marquee {
     to {
@@ -134,7 +144,8 @@
   }
 
   /* "O que fazemos" (Levels.tsx): luz que segue o mouse e os outros cards apagam no hover. */
-  .level-card::before {
+  .level-card::before,
+  .work-card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -148,12 +159,51 @@
     transition: opacity 0.3s ease;
   }
 
-  .level-card:hover::before {
+  .level-card:hover::before,
+  .work-card:hover::before {
     opacity: 1;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .levels-list:hover > .level-card:not(:hover) {
+      opacity: 0.55;
+    }
+  }
+
+  /* Trabalhos reais: a captura (mais larga que a janela) desliza até o fim, como quem navega
+     pelo site. Desktop: no hover/foco. Celular: acompanhando a rolagem. 100cqw = largura da janela. */
+  @keyframes work-pan {
+    to {
+      transform: translateX(calc(-100% + 100cqw));
+    }
+  }
+
+  .work-pan {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      .work-card:hover .work-pan,
+      .work-card:focus-visible .work-pan {
+        transform: translateX(calc(-100% + 100cqw));
+        transition: transform 5s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+      }
+    }
+
+    @media (hover: none) {
+      @supports (animation-timeline: view()) {
+        .work-pan {
+          animation: work-pan linear both;
+          animation-timeline: view();
+          animation-range: cover 20% cover 70%;
+        }
+      }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-grid:hover > .work-item:not(:hover) {
       opacity: 0.55;
     }
   }

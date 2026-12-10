@@ -1,4 +1,10 @@
 import type { NeedId, QuoteStep } from "@/lib/quote";
+import { institucional } from "@/content/minisites/institucional";
+import { delivery } from "@/content/minisites/delivery";
+import { loja } from "@/content/minisites/loja";
+import { ecommerce } from "@/content/minisites/ecommerce";
+import { plataforma } from "@/content/minisites/plataforma";
+import { sistema } from "@/content/minisites/sistema";
 
 export type IconName =
   | "lock"
@@ -25,6 +31,11 @@ export type MiniSite = {
   brandName: string;
   headline: string;
   items: readonly string[];
+  /**
+   * Textos extras do desenho, livres por tipo (pratos, planos, pacientes…). Cada componente em
+   * `hero/minisites/` importa o próprio arquivo de `content/minisites/` e lê daqui com o tipo exato.
+   */
+  details?: object;
 };
 export type Project = {
   tag: string;
@@ -103,68 +114,7 @@ export const site = {
     tabsLabel: "Tipo de site mostrado na janela",
     marqueeLabel: "Clientes",
     cycleMs: 3000,
-    miniSites: [
-      {
-        kind: "institucional",
-        word: "padaria.",
-        address: "padariadonarosa.com.br",
-        tab: "Site da empresa",
-        action: "Fazer encomenda",
-        brandName: "Padaria Dona Rosa",
-        headline: "Pão quentinho desde 1987.",
-        items: ["Cardápio", "Encomendas", "Como chegar"],
-      },
-      {
-        kind: "delivery",
-        word: "hamburgueria.",
-        address: "brasaburger.com.br",
-        tab: "Cardápio online",
-        action: "Pedir agora",
-        brandName: "Brasa Burger",
-        headline: "Smash na brasa, direto na sua casa.",
-        items: ["Smash duplo", "Bacon & cheddar", "Veggie", "Batata rústica"],
-      },
-      {
-        kind: "loja",
-        word: "loja de roupas.",
-        address: "atelieluma.com.br",
-        tab: "Loja virtual",
-        action: "Comprar",
-        brandName: "Ateliê Luma",
-        headline: "Coleção de verão",
-        items: ["Vestidos", "Camisas", "Acessórios", "Calças"],
-      },
-      {
-        kind: "ecommerce",
-        word: "loja de tênis.",
-        address: "passolivre.store",
-        tab: "E-commerce",
-        action: "Adicionar ao carrinho",
-        brandName: "Passo Livre",
-        headline: "Corrida Leve 3",
-        items: ["37", "38", "39", "40", "41", "42"],
-      },
-      {
-        kind: "plataforma",
-        word: "startup de software.",
-        address: "fluxo.app",
-        tab: "Plataforma online",
-        action: "Teste grátis",
-        brandName: "Fluxo",
-        headline: "O financeiro da sua empresa no piloto automático.",
-        items: ["Básico", "Pro", "Empresa"],
-      },
-      {
-        kind: "sistema",
-        word: "clínica inteira.",
-        address: "app.clinicavida.com.br",
-        tab: "Sistema",
-        action: "Novo agendamento",
-        brandName: "Clínica Vida",
-        headline: "Agenda de hoje",
-        items: ["Agenda", "Pacientes", "Financeiro", "Relatórios"],
-      },
-    ] satisfies MiniSite[],
+    miniSites: [institucional, delivery, loja, ecommerce, plataforma, sistema] satisfies MiniSite[],
   },
 
   work: {

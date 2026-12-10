@@ -4,7 +4,7 @@ Site da Play Software: dois devs que fazem sites, lojas virtuais e sistemas para
 médias empresas. A página inteira leva a uma ação, "Quanto custa meu site?": um orçamento
 interativo de três perguntas que abre o WhatsApp com a mensagem já preenchida. No caminho,
 o visitante vê a "vitrine viva" (uma janela de navegador que vira padaria, loja e sistema),
-os trabalhos reais em escada, o que fazemos, como funciona e quem somos.
+os trabalhos reais numa grade interativa, o que fazemos, como funciona e quem somos.
 
 Site 100% estático, página única (`/`), construído com **Next.js 16** (App Router) e
 **Tailwind CSS v4**. Sem backend, sem banco de dados — todo o conteúdo textual vive num

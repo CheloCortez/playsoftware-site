@@ -48,12 +48,13 @@ src/
     sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg (= ícone de docs/marca)
   content/
     site.ts             # ÚNICA fonte de verdade para todo texto/dado do site
+    minisites/<tipo>.ts #   texto de cada exemplo da vitrine do hero (importado por site.ts)
     site.test.ts        #   integridade do conteúdo (quantidades, nada vazio, sem preço/jargão…)
   components/
     ui/                 # primitivos agnósticos de conteúdo: BrowserWindow, Marquee, Button,
                         #   Section, Eyebrow, Heading, Icon
     layout/             # Navbar, MobileMenu, Footer, Logo (SVG da marca), FloatingCta, Cursor
-    sections/           # Hero (+ hero/MiniSite, hero/useAutoCycle), Work, Levels, HowItWorks,
+    sections/           # Hero (+ hero/MiniSite, hero/minisites/<Tipo>.tsx, hero/useAutoCycle), Work, Levels, HowItWorks,
                         #   About, QuoteSection, QuoteWizard — cada uma consome site.ts
   lib/
     cn.ts               # concatenação de classes
@@ -128,6 +129,21 @@ Tema escuro único (sem modo claro). Os tokens vivem em `src/app/globals.css`, d
 intencionais são os **mini-sites ilustrados do hero** (`hero/MiniSite.tsx`), que têm paleta
 própria porque representam sites de clientes, não a Play Software.
 
+### Mini-sites da vitrine
+
+Seis "sites de cliente" desenhados em HTML/CSS/SVG (marcas fictícias), um arquivo por tipo em
+`hero/minisites/<Tipo>.tsx`, com o texto em `content/minisites/<tipo>.ts` (campos base do tipo
+`MiniSite` + `details` livre, lido com tipo exato pelo próprio componente). Regras:
+
+- Tudo medido em `em` sobre a fonte `1.6cqw` do `MiniSite`: o desenho escala como uma captura,
+  de ~330px (hero no celular) a ~1100px. Também aparecem nos cards de "O que fazemos" (16/9) e o
+  `sistema` borrado no projeto confidencial (12/5) — conteúdo de baixo pode ser cortado.
+- O mesmo mini-site aparece várias vezes na página, então **todo id SVG passa por `sid()`**
+  (`useSvgId()` de `minisites/svgId.tsx`), em `id=`, `url(#…)` e `href="#…"`. Id fixo quebra os
+  degradês no mobile (a primeira cópia fica num bloco `display:none`).
+- Preço aparece sem "R$" (o teste de conteúdo barra o símbolo); animação só `motion-safe:` com
+  transform/opacity; keyframes ficam em `globals.css`, não em `<style>` dentro do componente.
+
 ### Paleta
 
 | Token | Hex/valor | Uso |
@@ -159,6 +175,10 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
 - **`BrowserWindow` é o motivo visual do site** (substituiu o antigo CodeCard): três
   bolinhas + barra de endereço; o corpo é `@container`, então o conteúdo pode escalar em
   `cqw`. Usado no hero (mini-sites), nos trabalhos (mídia dos projetos) e na 404.
+- **Trabalhos reais** (`Work.tsx`): grade com os 5 projetos visíveis de uma vez (sem rolagem
+  presa). A captura é mais larga que a janela e `.work-pan` (`globals.css`) a desliza até o fim
+  — no hover/foco no desktop, acompanhando a rolagem no celular (`animation-timeline: view()`);
+  no hover os outros cards apagam. Card inteiro é link (exceto o confidencial).
 - **Uma ousadia só:** a janela do hero (inclinada, endireita com o scroll, troca sozinha
   a cada `site.hero.cycleMs` e **não para no hover** — pedido dos fundadores; só o foco de
   teclado pausa; abas escolhem e a troca continua a partir dali). O resto da página
@@ -183,7 +203,7 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
 ### Regra de animação: o servidor já mostra tudo
 
 O HTML pré-renderizado mostra o estado final visível de tudo (primeira palavra e primeiro
-mini-site do hero, os 4 projetos, o orçamento na etapa 1 e o link direto de WhatsApp).
+mini-site do hero, os 5 projetos, o orçamento na etapa 1 e o link direto de WhatsApp).
 Animações nunca partem de `opacity: 0` no SSR: use `initial={false}` no `AnimatePresence`
 ou anime só depois de montar. `.reveal` em CSS puro (`animation-timeline: view()`) continua
 permitido; **não** reintroduza reveal via JS/IntersectionObserver (ver commit `947809c`).
