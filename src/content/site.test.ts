@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { site, type Project } from "@/content/site";
+import { minisitePhotos } from "@/lib/minisites";
 
 /** Junta todas as strings de um valor (objeto/array aninhado). */
 function allStrings(value: unknown): string[] {
@@ -83,6 +84,14 @@ describe("conteúdo do site", () => {
     ];
     for (const arquivo of arquivos) {
       expect(existsSync(path.join(process.cwd(), "public", arquivo)), arquivo).toBe(true);
+    }
+  });
+
+  it("aponta cada foto dos mini-sites da vitrine para um arquivo que existe em public/", () => {
+    const fotos = minisitePhotos(site.hero.miniSites);
+    expect(fotos.length).toBeGreaterThanOrEqual(15);
+    for (const foto of fotos) {
+      expect(existsSync(path.join(process.cwd(), "public", foto)), foto).toBe(true);
     }
   });
 

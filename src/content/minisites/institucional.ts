@@ -17,6 +17,8 @@ export const institucional = {
     kicker: "Padaria & Confeitaria",
     cartCount: "2",
     live: "Fornada das 11h saindo agora",
+    /** Foto dentro do arco do hero. */
+    foto: "/minisites/padaria-destaque.webp",
     /** O título grande, partido para a segunda linha ganhar o itálico em destaque. */
     title: { lead: "Pão quentinho", emphasis: "desde 1987." },
     intro:
@@ -31,10 +33,10 @@ export const institucional = {
     menuTitle: "Saindo do forno",
     menuLink: "Cardápio completo",
     products: [
-      { art: "boule", name: "Pão de fermentação natural", note: "Sai às 6h", price: "18,90" },
-      { art: "croissant", name: "Croissant de manteiga", note: "Mais pedido", price: "9,50" },
-      { art: "sonho", name: "Sonho de creme", note: "Receita de 1987", price: "7,90" },
-      { art: "bolo", name: "Bolo de fubá", note: "Inteiro ou fatia", price: "32,00" },
+      { foto: "/minisites/padaria-pao.webp", name: "Pão de fermentação natural", note: "Sai às 6h", price: "18,90" },
+      { foto: "/minisites/padaria-croissant.webp", name: "Croissant de manteiga", note: "Mais pedido", price: "9,50" },
+      { foto: "/minisites/padaria-sonho.webp", name: "Sonho de creme", note: "Receita de 1987", price: "7,90" },
+      { foto: "/minisites/padaria-bolo.webp", name: "Bolo de fubá", note: "Inteiro ou fatia", price: "32,00" },
     ],
   },
 } as const satisfies MiniSite;

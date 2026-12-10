@@ -22,6 +22,7 @@ export const ecommerce = {
       selo: "Novo",
       categoria: "Corrida · Asfalto",
       fundo: "LEVE",
+      foto: "/minisites/tenis-par.webp",
       contador: "01 / 04",
       destaques: ["Espuma NitroLeve", "Malha respirável"],
       ficha: [
@@ -39,7 +40,7 @@ export const ecommerce = {
     precoAntigo: "849,90",
     desconto: "-18%",
     parcelas: "ou 10x de 69,99 sem juros",
-    cor: { rotulo: "Cor:", nome: "Volt / Cobalto" },
+    cor: { rotulo: "Cor:", nome: "Branco / Menta" },
     tamanho: { rotulo: "Tamanho", guia: "Guia de medidas", escolhido: "40", esgotado: "42" },
     vantagens: ["Frete grátis", "Troca em 30 dias", "Chega em 2 dias"],
   },

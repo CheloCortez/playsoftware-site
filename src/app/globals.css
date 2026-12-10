@@ -77,16 +77,6 @@
     animation: logo-blink 1.06s steps(1) infinite;
   }
 
-  /* Mini-site "ecommerce" do hero: o tênis flutua e a sombra acompanha (só transform/opacity). */
-  @keyframes passo-flutua {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-0.55em); }
-  }
-  @keyframes passo-sombra {
-    0%, 100% { transform: scaleX(1); opacity: 1; }
-    50% { transform: scaleX(0.88); opacity: 0.75; }
-  }
-
   /* Faixa de clientes: a trilha tem a lista duas vezes, então -50% fecha o loop. */
   @keyframes marquee {
     to {

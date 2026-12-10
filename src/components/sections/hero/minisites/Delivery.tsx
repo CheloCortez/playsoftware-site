@@ -1,11 +1,12 @@
 import { delivery as data } from "@/content/minisites/delivery";
+import { Foto } from "./Foto";
 import { useSvgId } from "./svgId";
 
 /*
  * Cardápio online de uma hamburgueria smash (marca fictícia "Brasa Burger"). Tudo em `em` sobre
  * a fonte de 1.6cqw do MiniSite, então escala como uma captura. Paleta própria de "brasa":
- * carvão, laranja de fogo, mostarda e creme. As ilustrações são SVG inline; os ids de gradiente
- * levam um prefixo por desenho para não colidirem entre si.
+ * carvão, laranja de fogo, mostarda e creme. Lanches em fotos reais; o selo é SVG com id
+ * prefixado por cópia (`sid`).
  */
 
 const C = {
@@ -13,15 +14,6 @@ const C = {
   mustard: "#ffc23a",
   cream: "#fff1e0",
 };
-
-/** Gerador pseudoaleatório só com inteiros: mesmo resultado no servidor e no navegador. */
-function seq(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 9301 + 49297) % 233280;
-    return s / 233280;
-  };
-}
 
 /* ---------- Ícones ---------- */
 
@@ -78,275 +70,8 @@ const ICON = {
   plus: "M12 5v14M5 12h14",
 };
 
-/* ---------- Ilustrações ---------- */
+/* ---------- Selo ---------- */
 
-type BurgerProps = { id: string; className?: string; bacon?: boolean; veggie?: boolean; single?: boolean };
-
-/** Hambúrguer smash brilhante: pão com gergelim, alface, cheddar escorrendo e carne crocante. */
-function Burger({ id, className, bacon, veggie, single }: BurgerProps) {
-  const g = (n: string) => `${id}-${n}`;
-  const u = (n: string) => `url(#${id}-${n})`;
-  const rnd = seq(id.length * 97 + 13);
-  const meat = veggie
-    ? { top: "#9a6a34", mid: "#6a4420", edge: "#3e2610", crisp: ["#7a5228", "#4e3216", "#a87a3e"] }
-    : { top: "#874220", mid: "#4f1f0b", edge: "#2a0f06", crisp: ["#5e2810", "#3a1608", "#8a4420"] };
-
-  /** Bordinha rendada da carne smash: bolinhas irregulares no contorno. */
-  const crisp = (l: number, r: number, cy: number, h: number) => {
-    const dots: { x: number; y: number; r: number; c: string }[] = [];
-    const pick = () => meat.crisp[Math.floor(rnd() * 3)]!;
-    for (let x = l + 16; x <= r - 16; x += 8 + rnd() * 6) {
-      dots.push({ x, y: cy + h - 1.5 + rnd() * 2.5, r: 1.6 + rnd() * 2.6, c: pick() });
-    }
-    for (let i = 0; i < 5; i++) {
-      const y = cy - h * 0.55 + i * ((h * 1.4) / 4);
-      dots.push({ x: l + 1 - rnd() * 3.5, y, r: 2.2 + rnd() * 2.6, c: pick() });
-      dots.push({ x: r - 1 + rnd() * 3.5, y, r: 2.2 + rnd() * 2.6, c: pick() });
-    }
-    return dots;
-  };
-
-  /** Marquinhas da chapa na lateral da carne. */
-  const sear = (l: number, r: number, cy: number) =>
-    Array.from({ length: 11 }, () => ({
-      x: l + 24 + rnd() * (r - l - 48),
-      y: cy - 4 + rnd() * 12,
-      rx: 3 + rnd() * 6,
-      ry: 1 + rnd() * 1.4,
-    }));
-
-  const patty = (l: number, r: number, cy: number, h: number) =>
-    `M${l} ${cy - h * 0.35}Q${l} ${cy - h} ${l + 34} ${cy - h}H${r - 34}Q${r} ${cy - h} ${r} ${cy - h * 0.35}V${cy + h * 0.3}Q${r} ${cy + h} ${r - 34} ${cy + h}H${l + 34}Q${l} ${cy + h} ${l} ${cy + h * 0.3}Z`;
-
-  /** Fatia de cheddar com as pontas caindo e pingos: [x, comprimento, meia largura]. */
-  const cheese = (l: number, r: number, top: number, drips: [number, number, number][]) => {
-    const b = top + 11;
-    let d = `M${l + 6} ${top}H${r - 6}L${r + 14} ${top + 5}Q${r + 22} ${top + 24} ${r + 10} ${top + 27}Q${r + 2} ${b + 3} ${r - 10} ${b}`;
-    for (const [x, len, w] of [...drips].sort((a, z) => z[0] - a[0])) {
-      d += `L${x + w + 3} ${b}Q${x + w} ${b} ${x + w} ${b + 4}V${b + len - w}A${w} ${w} 0 0 1 ${x - w} ${b + len - w}V${b + 4}Q${x - w} ${b} ${x - w - 3} ${b}`;
-    }
-    d += `L${l + 10} ${b}Q${l - 2} ${b + 3} ${l - 10} ${top + 27}Q${l - 22} ${top + 24} ${l - 14} ${top + 5}Z`;
-    return d;
-  };
-
-  const lettuce = (() => {
-    let d = "M34 184H366";
-    for (let x = 366, i = 0; x > 34; x -= 16, i++) {
-      d += `Q${x - 8} ${i % 2 ? 200 : 214} ${x - 16} ${i % 3 === 0 ? 203 : 206}`;
-    }
-    return `${d}Z`;
-  })();
-
-  const seeds: [number, number, number][] = [
-    [122, 96, -32], [152, 74, -16], [184, 62, -4], [216, 62, 10], [248, 70, 22], [278, 86, 34],
-    [302, 108, 42], [106, 126, -40], [138, 110, -22], [170, 96, -8], [202, 90, 6], [234, 94, 16],
-    [264, 108, 30], [292, 130, 38], [96, 152, -46], [128, 140, -26], [160, 128, -12], [194, 122, 2],
-    [226, 126, 14], [256, 138, 26], [286, 156, 36], [312, 160, 44], [146, 160, -18], [212, 154, 8],
-    [242, 164, 20], [178, 160, -4], [112, 172, -32], [302, 178, 40],
-  ];
-
-  const P1 = { l: 52, r: 348, cy: 264, h: 18 };
-  const P2 = { l: 58, r: 342, cy: 222, h: 18 };
-  const meatLayer = (p: typeof P1, k: string) => (
-    <>
-      <path d={patty(p.l, p.r, p.cy, p.h)} fill={u("meat")} />
-      {sear(p.l, p.r, p.cy).map((s, i) => (
-        <ellipse key={`${k}s${i}`} cx={s.x} cy={s.y} rx={s.rx} ry={s.ry} fill={meat.top} opacity="0.55" />
-      ))}
-      {crisp(p.l, p.r, p.cy, p.h).map((c, i) => (
-        <circle key={`${k}c${i}`} cx={c.x} cy={c.y} r={c.r} fill={c.c} />
-      ))}
-      <path
-        d={`M${p.l + 16} ${p.cy - p.h + 3}Q200 ${p.cy - p.h - 4} ${p.r - 16} ${p.cy - p.h + 3}`}
-        stroke="#c0703a"
-        strokeWidth="2.5"
-        fill="none"
-        opacity="0.5"
-        strokeLinecap="round"
-      />
-    </>
-  );
-
-  return (
-    <svg viewBox="0 0 400 352" className={className} aria-hidden="true">
-      <defs>
-        <radialGradient id={g("bun")} cx="38%" cy="28%" r="78%">
-          <stop offset="0" stopColor="#ffd590" />
-          <stop offset="0.3" stopColor="#f59d40" />
-          <stop offset="0.7" stopColor="#c85f1c" />
-          <stop offset="1" stopColor="#7a3410" />
-        </radialGradient>
-        <linearGradient id={g("heel")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f3a855" />
-          <stop offset="1" stopColor="#a04a14" />
-        </linearGradient>
-        <linearGradient id={g("meat")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={meat.top} />
-          <stop offset="0.4" stopColor={meat.mid} />
-          <stop offset="1" stopColor={meat.edge} />
-        </linearGradient>
-        <linearGradient id={g("chz")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffd84e" />
-          <stop offset="0.5" stopColor="#ffb11f" />
-          <stop offset="1" stopColor="#f2820c" />
-        </linearGradient>
-        <linearGradient id={g("leaf")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2f7a1a" />
-          <stop offset="1" stopColor="#b4e45c" />
-        </linearGradient>
-        <radialGradient id={g("shine")} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.8" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={g("shadow")} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#000" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#000" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="200" cy="336" rx="196" ry="20" fill={u("shadow")} />
-
-      {/* Pão de baixo, com o miolo tostado. */}
-      <path d="M58 290H342Q348 326 300 336H100Q52 326 58 290Z" fill={u("heel")} />
-      <path d="M52 284Q200 274 348 284Q350 298 338 298H62Q50 298 52 284Z" fill="#f2c27e" />
-      <path d="M74 330Q200 340 326 330" stroke="#7a3410" strokeWidth="3" fill="none" opacity="0.35" />
-
-      {/* Carnes e cheddar. */}
-      {meatLayer(P1, "a")}
-      {!single ? (
-        <>
-          <path d={cheese(62, 338, 238, [[104, 18, 6], [176, 26, 7], [258, 14, 5], [312, 22, 6]])} fill={u("chz")} />
-          {meatLayer(P2, "b")}
-        </>
-      ) : null}
-
-      <g transform={single ? "translate(0 42)" : undefined}>
-        <path
-          d={cheese(64, 336, 196, [[112, 30, 7], [158, 16, 5], [214, 36, 8], [282, 24, 7], [320, 14, 5]])}
-          fill={u("chz")}
-        />
-        <path d="M80 198Q200 194 320 198" stroke="#fff4b8" strokeWidth="2.5" fill="none" opacity="0.8" strokeLinecap="round" />
-        <ellipse cx="216" cy="238" rx="3" ry="5" fill="#fff4b8" opacity="0.7" />
-        <ellipse cx="114" cy="232" rx="2.4" ry="4" fill="#fff4b8" opacity="0.7" />
-
-        {/* Picles por baixo da alface. */}
-        {!bacon && !veggie ? (
-          <>
-            <ellipse cx="120" cy="200" rx="22" ry="6" fill="#6f8f22" />
-            <ellipse cx="280" cy="201" rx="22" ry="6" fill="#7da22a" />
-          </>
-        ) : null}
-
-        <path d={lettuce} fill={u("leaf")} />
-
-        {bacon ? (
-          <>
-            <path d="M30 196q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0l2 13q-20 12-42 0t-40 0-40 0-40 0-40 0-40 0-40 0-40 0-40 0Z" fill="#9a2c14" />
-            <path d="M34 202q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#f6c19a" strokeWidth="3.5" fill="none" />
-          </>
-        ) : null}
-        {veggie ? (
-          <>
-            <ellipse cx="130" cy="203" rx="70" ry="11" fill="#c9241a" />
-            <ellipse cx="270" cy="203" rx="70" ry="11" fill="#b81f15" />
-            <ellipse cx="130" cy="200" rx="56" ry="6" fill="#ff6a4a" />
-            <ellipse cx="270" cy="200" rx="56" ry="6" fill="#ff6a4a" />
-          </>
-        ) : null}
-
-        {/* Pão de cima com brilho e gergelim. */}
-        <path d="M56 184C52 118 108 44 200 42C292 44 348 118 344 184Q344 194 332 194H68Q56 194 56 184Z" fill={u("bun")} />
-        <path d="M58 176Q200 198 342 176Q344 194 332 194H68Q56 194 58 176Z" fill="#7a3410" opacity="0.5" />
-        <ellipse cx="146" cy="92" rx="80" ry="30" transform="rotate(-22 146 92)" fill={u("shine")} opacity="0.8" />
-        <path d="M316 116Q334 142 335 170" stroke="#ffdcaa" strokeWidth="4" fill="none" opacity="0.45" strokeLinecap="round" />
-        {seeds.map(([x, y, r], i) => (
-          <g key={i} transform={`rotate(${r} ${x} ${y})`}>
-            <ellipse cx={x} cy={y + 1.5} rx="7" ry="3.1" fill="#8a3c12" opacity="0.45" />
-            <ellipse cx={x} cy={y} rx="6.6" ry="2.9" fill="#fff6e2" />
-          </g>
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-/** Batata rústica num copo de papel kraft com a chama da marca. */
-function Fries({ id, className }: { id: string; className?: string }) {
-  const g = (n: string) => `${id}-${n}`;
-  const u = (n: string) => `url(#${id}-${n})`;
-  const sticks: [number, number, number][] = [
-    [44, 30, -14], [58, 14, -8], [72, 22, -3], [86, 6, 2], [100, 18, 6], [114, 10, 10], [128, 26, 15],
-    [52, 44, -10], [80, 36, 0], [108, 40, 8], [122, 48, 12], [66, 50, -5], [94, 52, 3],
-  ];
-  return (
-    <svg viewBox="0 0 170 220" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={g("fry")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffe07a" />
-          <stop offset="0.5" stopColor="#ffc23a" />
-          <stop offset="1" stopColor="#e0901c" />
-        </linearGradient>
-        <linearGradient id={g("kraft")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#b97f45" />
-          <stop offset="0.35" stopColor="#dcae74" />
-          <stop offset="1" stopColor="#9c6330" />
-        </linearGradient>
-      </defs>
-      {sticks.map(([x, y, r], i) => (
-        <g key={i} transform={`rotate(${r} ${x + 6} 140)`}>
-          <rect x={x} y={y} width="13" height="130" rx="3" fill={u("fry")} stroke="#c97a18" strokeWidth="1.2" />
-          <rect x={x} y={y} width="13" height="7" rx="3" fill="#b86a1c" opacity="0.7" />
-        </g>
-      ))}
-      <path d="M22 84H148L134 214H36Z" fill={u("kraft")} />
-      <path d="M22 84H148L146 104H24Z" fill="#140a06" />
-      <path d="M36 214H134L136 196H34Z" fill="#000" opacity="0.15" />
-      <g transform="translate(64 124) scale(1.75)" color="#e3261b">
-        <path
-          fill="currentColor"
-          d="M12.6 1.5c.5 3.6 4.9 5.8 4.9 11.3a5.5 5.5 0 0 1-11 0c0-3 1.6-4.6 2.6-6.6.4 1.6 1.3 2.6 2.3 3.1-.6-2.7.2-5.6 1.2-7.8Z"
-        />
-      </g>
-    </svg>
-  );
-}
-
-/** Refrigerante no copo da marca, com gotinhas de condensação. */
-function Drink({ id, className }: { id: string; className?: string }) {
-  const g = (n: string) => `${id}-${n}`;
-  const u = (n: string) => `url(#${id}-${n})`;
-  const drops: [number, number, number][] = [[46, 120, 3], [58, 150, 2.4], [40, 176, 2.8], [52, 196, 2], [112, 132, 2.2], [104, 170, 2.6]];
-  return (
-    <svg viewBox="0 0 150 250" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={g("cup")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#c81e14" />
-          <stop offset="0.3" stopColor="#ff4a2a" />
-          <stop offset="1" stopColor="#8e130b" />
-        </linearGradient>
-      </defs>
-      <rect x="84" y="6" width="9" height="70" rx="3" transform="rotate(14 88 40)" fill="#ffc23a" />
-      <rect x="84" y="20" width="9" height="10" transform="rotate(14 88 40)" fill="#140a06" opacity="0.8" />
-      <rect x="84" y="44" width="9" height="10" transform="rotate(14 88 40)" fill="#140a06" opacity="0.8" />
-      <path d="M22 70Q75 50 128 70V82H22Z" fill="#fff1e0" />
-      <rect x="16" y="78" width="118" height="12" rx="5" fill="#f3dcc0" />
-      <path d="M24 90H126L114 240H36Z" fill={u("cup")} />
-      <path d="M28 128H122L119 168H31Z" fill="#140a06" />
-      <g transform="translate(62 135) scale(1.1)" color="#ffc23a">
-        <path
-          fill="currentColor"
-          d="M12.6 1.5c.5 3.6 4.9 5.8 4.9 11.3a5.5 5.5 0 0 1-11 0c0-3 1.6-4.6 2.6-6.6.4 1.6 1.3 2.6 2.3 3.1-.6-2.7.2-5.6 1.2-7.8Z"
-        />
-      </g>
-      <path d="M44 96L52 232" stroke="#fff" strokeWidth="5" opacity="0.25" strokeLinecap="round" />
-      {drops.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity="0.55" />
-      ))}
-    </svg>
-  );
-}
-
-/** Selo redondo com texto em volta (gira devagar se o visitante aceitar movimento). */
 function Sticker({ id, className }: { id: string; className?: string }) {
   return (
     <div className={className}>
@@ -367,7 +92,6 @@ function Sticker({ id, className }: { id: string; className?: string }) {
 
 /* ---------- Página ---------- */
 
-const TINTS = ["#ffe0bd", "#ffd6cc", "#e5efcc", "#ffeab0"];
 
 export function Delivery() {
   const sid = useSvgId();
@@ -422,21 +146,19 @@ export function Delivery() {
 
       {/* Hero. */}
       <div className="relative z-10 min-h-0 flex-1">
-        {/* Disco de fogo com o hambúrguer. */}
-        <div className="absolute right-[3.2em] top-[-2.4em] size-[23em] rounded-full" style={{ background: "radial-gradient(circle at 42% 38%, #ff8a2a 0%, #ff5b14 42%, #e3261b 78%, #a8160e 100%)" }}>
-          <div className="absolute inset-[1.4em] rounded-full border border-dashed border-[#fff1e0]/25" />
+        {/* Foto do smash: painel à direita que se funde ao fundo carvão pela esquerda. */}
+        <div className="absolute bottom-[0.4em] right-[2.4em] top-[-0.2em] w-[45%] overflow-hidden rounded-[1.4em] bg-[#2a2522]">
+          <Foto src={d.foto} position="50% 74%" eager />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#140a06_0%,rgb(20_10_6/0.35)_22%,transparent_45%),linear-gradient(0deg,rgb(20_10_6/0.55),transparent_35%)]" />
+          <div className="absolute inset-0 rounded-[1.4em] ring-1 ring-inset ring-white/10" />
         </div>
-        <Fries id={sid("bb-fries")} className="absolute bottom-[0.8em] right-[23.4em] w-[7em] -rotate-[8deg]" />
-        <Drink id={sid("bb-drink")} className="absolute bottom-[1.2em] right-[1.2em] w-[5.6em] rotate-[6deg]" />
-        <Burger id={sid("bb-hero")} className="absolute bottom-[-1.1em] right-[5.2em] w-[21em]" />
         {/* Faíscas da brasa. */}
-        <Spark className="absolute right-[27.6em] top-[1.2em] size-[1.1em] text-[#ffc23a] motion-safe:animate-pulse" />
-        <Spark className="absolute right-[25.4em] top-[3.4em] size-[0.6em] text-[#ff5b14]" />
-        <Spark className="absolute right-[8.6em] top-[1.4em] size-[0.7em] text-[#ffc23a]" />
-        <Sticker id={sid("bb-st")} className="absolute right-[1.4em] top-[0.4em] size-[6em] rotate-[-8deg]" />
+        <Spark className="absolute right-[29.6em] top-[1.6em] size-[1.1em] text-[#ffc23a] motion-safe:animate-pulse" />
+        <Spark className="absolute right-[28.4em] top-[4em] size-[0.6em] text-[#ff5b14]" />
+        <Sticker id={sid("bb-st")} className="absolute right-[0.9em] top-[-0.6em] size-[6em] rotate-[-8deg]" />
 
         {/* Etiqueta de preço. */}
-        <div className="absolute bottom-[7.4em] right-[24.4em] rotate-[-6deg] rounded-[0.6em] bg-[#fff1e0] px-[0.8em] py-[0.5em] text-[#140a06] shadow-[0_0.6em_1.4em_rgb(0_0_0/0.35)]">
+        <div className="absolute bottom-[2.2em] right-[24.6em] rotate-[-6deg] rounded-[0.6em] bg-[#fff1e0] px-[0.8em] py-[0.5em] text-[#140a06] shadow-[0_0.6em_1.4em_rgb(0_0_0/0.35)]">
           <p className="font-mono text-[0.55em] font-bold uppercase tracking-[0.08em] text-[#e3261b]">{d.tag.label}</p>
           <p className="text-[0.82em] font-extrabold leading-tight">{data.items[0]}</p>
           <p className="text-[1.25em] font-black leading-none tracking-[-0.04em]">{d.tag.price}</p>
@@ -525,12 +247,8 @@ export function Delivery() {
             const dish = d.dishes[i]!;
             return (
               <div key={item} className="relative flex gap-[0.6em] rounded-[1em] border border-[#140a06]/[0.08] bg-white p-[0.5em] shadow-[0_0.3em_0.9em_rgb(80_30_0/0.07)]">
-                <div className="relative grid size-[4.6em] shrink-0 place-items-center overflow-hidden rounded-[0.7em]" style={{ background: TINTS[i] }}>
-                  {i === 3 ? (
-                    <Fries id={sid(`bb-f${i}`)} className="w-[3.3em] translate-y-[0.3em]" />
-                  ) : (
-                    <Burger id={sid(`bb-m${i}`)} className="w-[4.4em]" bacon={i === 1} veggie={i === 2} single={i === 2} />
-                  )}
+                <div className="relative size-[4.6em] shrink-0 overflow-hidden rounded-[0.7em] bg-[#2a2522]">
+                  <Foto src={dish.foto} position={dish.posicao} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="truncate text-[0.78em] font-extrabold leading-tight tracking-[-0.02em]">{item}</p>

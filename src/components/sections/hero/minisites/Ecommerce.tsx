@@ -1,12 +1,12 @@
 import { ecommerce as data } from "@/content/minisites/ecommerce";
-import { useSvgId } from "./svgId";
+import { Foto } from "./Foto";
 
 /*
  * "Passo Livre": página de produto de uma loja de tênis de corrida. Fundo cinza-frio, tinta
  * quase preta, cobalto elétrico no palco do produto e volt (verde-limão) só como faísca. À
- * esquerda, o tênis gigante e inclinado sobre o palco, com o nome em contorno enorme atrás,
- * ficha técnica, miniaturas das cores e marcações de tecnologia. À direita, a coluna de compra:
- * nota, preço, cores, numeração e o botão. O tênis é um SVG desenhado à mão (perfil lateral).
+ * esquerda, a foto do tênis no palco, com o nome em contorno enorme por cima, ficha técnica,
+ * galeria de ângulos e marcações de tecnologia. À direita, a coluna de compra: nota, preço,
+ * cores, numeração e o botão.
  * Tudo em `em` para escalar como uma captura de tela.
  */
 
@@ -16,222 +16,28 @@ const INK = "#0b0d12";
 const COBALT = "#2340ff";
 const VOLT = "#d4ff3a";
 
-/** Paleta de uma cor do tênis. */
-type Tone = {
-  upper: string;
-  upperDark: string;
-  heel: string;
-  stripeA: string;
-  stripeB: string;
-  tongue: string;
-  lace: string;
-  mid: string;
-  midShade: string;
-  plate: string;
-  sole: string;
-  /** Pontinhos da malha (escuros no cabedal claro, claros no escuro). */
-  mesh: string;
-};
+// As quatro cores à venda (cabedal / detalhe). A primeira é a da foto.
+const TONES = [
+  { id: "branco", a: "#f4f5f2", b: "#9fc7b6" },
+  { id: "grafite", a: "#3a3d44", b: "#f4f5f2" },
+  { id: "areia", a: "#ddd0bb", b: "#8b6f4e" },
+  { id: "cobalto", a: COBALT, b: VOLT },
+] as const;
 
-// As quatro cores à venda. A primeira é a que está no palco.
-const TONES: readonly { id: string; swatch: string; tone: Tone }[] = [
-  {
-    id: "volt",
-    swatch: COBALT,
-    tone: {
-      upper: VOLT,
-      upperDark: "#9fc90c",
-      heel: INK,
-      stripeA: COBALT,
-      stripeB: "#ffffff",
-      tongue: "#161922",
-      lace: "#ffffff",
-      mid: "#ffffff",
-      midShade: "#d9dee8",
-      plate: COBALT,
-      sole: INK,
-      mesh: "#3d4a00",
-    },
-  },
-  {
-    id: "gelo",
-    swatch: COBALT,
-    tone: {
-      upper: "#f3f4f7",
-      upperDark: "#c6ccd6",
-      heel: INK,
-      stripeA: COBALT,
-      stripeB: INK,
-      tongue: "#1b1e26",
-      lace: "#ffffff",
-      mid: "#ffffff",
-      midShade: "#dde1e8",
-      plate: VOLT,
-      sole: "#2a2e38",
-      mesh: "#5b6372",
-    },
-  },
-  {
-    id: "coral",
-    swatch: "#1b1e26",
-    tone: {
-      upper: "#ff6a48",
-      upperDark: "#d4441f",
-      heel: "#1b1e26",
-      stripeA: "#ffffff",
-      stripeB: "#1b1e26",
-      tongue: "#1b1e26",
-      lace: "#ffffff",
-      mid: "#fff6ef",
-      midShade: "#ecd9cc",
-      plate: "#1b1e26",
-      sole: "#1b1e26",
-      mesh: "#6e1a05",
-    },
-  },
-  {
-    id: "noturno",
-    swatch: VOLT,
-    tone: {
-      upper: "#222632",
-      upperDark: "#0b0d12",
-      heel: "#3a3f4c",
-      stripeA: VOLT,
-      stripeB: COBALT,
-      tongue: "#3a3f4c",
-      lace: VOLT,
-      mid: "#2e323d",
-      midShade: "#1c1f27",
-      plate: VOLT,
-      sole: INK,
-      mesh: "#ffffff",
-    },
-  },
-];
+/** Ângulos da galeria: a mesma foto enquadrada em pontos diferentes, como um zoom. */
+const VISTAS = [
+  { pos: "50% 50%", zoom: 1 },
+  { pos: "40% 30%", zoom: 2.2 },
+  { pos: "62% 62%", zoom: 2.4 },
+  { pos: "45% 80%", zoom: 2.6 },
+] as const;
 
-// Contornos do tênis, perfil lateral com a ponta para a direita (viewBox 400×190).
-const UPPER =
-  "M46 108 C38 88 40 62 58 50 C66 45 76 44 86 48 C100 54 112 60 124 58 C134 56 140 48 146 40 L166 42 C196 46 238 60 282 82 C316 96 350 103 372 112 C387 118 388 129 378 131 C330 137 250 138 200 134 C140 128 90 118 46 108 Z";
-const TONGUE = "M132 58 C136 42 146 30 160 28 C168 27 172 32 169 38 C166 44 165 48 166 50 L146 56 Z";
-const COLLAR =
-  "M58 50 C66 45 76 44 86 48 C100 54 112 60 124 58 C134 56 140 48 146 40 L149 47 C141 59 133 65 122 67 C108 67 96 61 86 57 C76 53 67 55 61 59 Z";
-const HEEL = "M46 108 C38 88 40 62 58 50 L64 52 C88 58 102 78 100 94 C99 103 106 109 120 114 C94 113 66 111 46 108 Z";
-const TOE = "M330 100 C352 106 364 110 372 114 C386 120 388 129 378 131 C362 133 342 134 322 134 C318 122 322 110 330 100 Z";
-const EYESTAY = "M146 40 L166 42 C196 46 238 60 282 82 C289 86 287 93 278 92 C236 74 198 60 160 57 L144 55 Z";
-const STRIPE_A = "M60 97 C110 99 172 106 254 125 C172 114 112 110 58 107 Z";
-const STRIPE_B = "M62 83 C110 85 162 90 226 105 C160 96 110 93 61 91 Z";
-const MIDSOLE =
-  "M44 104 C33 118 32 146 54 158 C120 166 250 168 318 164 C350 161 372 150 386 134 C390 128 386 124 378 126 C330 134 250 136 200 132 C140 126 90 116 44 104 Z";
-const OUTSOLE =
-  "M54 158 C120 166 250 168 318 164 C350 161 372 150 386 134 L391 138 C378 156 354 170 320 173 C250 178 120 176 54 168 C46 166 46 160 54 158 Z";
-// Pontos ao longo da garganta do cadarço.
-const LACES: readonly [number, number, number][] = [
-  [176, 44, 1],
-  [196, 48, 2],
-  [216, 54, 3],
-  [236, 62, 4],
-  [256, 71, 5],
-];
+/** Marcações sobre a foto (em % do palco): ponto no tênis e altura da etiqueta. */
+const CALLOUTS = [
+  { x: 50, y: 76.5, labelY: 85 },
+  { x: 29, y: 54, labelY: 24 },
+] as const;
 
-/** O tênis "Corrida Leve 3" em SVG: cabedal em malha, entressola de espuma, placa e solado. */
-function Sneaker({ uid, tone, className }: { uid: string; tone: Tone; className?: string }) {
-  const id = (name: string) => `passo-${uid}-${name}`;
-  return (
-    <svg viewBox="0 0 400 190" className={className}>
-      <defs>
-        <linearGradient id={id("up")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={tone.upper} />
-          <stop offset="1" stopColor={tone.upperDark} />
-        </linearGradient>
-        <linearGradient id={id("mid")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={tone.mid} />
-          <stop offset="1" stopColor={tone.midShade} />
-        </linearGradient>
-        <radialGradient id={id("shine")} cx="0.35" cy="0.15" r="0.6">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
-        <pattern id={id("mesh")} width="5" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="2.5" cy="2.5" r="0.85" fill={tone.mesh} fillOpacity="0.22" />
-        </pattern>
-        {/* Textura da espuma: bolhas irregulares. */}
-        <pattern id={id("foam")} width="14" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.1" fill={tone.midShade} />
-          <circle cx="10" cy="2" r="0.7" fill={tone.midShade} />
-          <circle cx="7" cy="7" r="1.3" fill={tone.midShade} />
-          <circle cx="12.5" cy="8" r="0.6" fill={tone.midShade} />
-        </pattern>
-      </defs>
-
-      {/* Alça do calcanhar e língua, atrás do cabedal. */}
-      <g transform="rotate(-14 54 44)">
-        <rect x="47" y="32" width="12" height="24" rx="5" fill={tone.heel} />
-        <rect x="50.5" y="36" width="5" height="8" rx="2.5" fill={tone.upper} />
-      </g>
-      <path d={TONGUE} fill={tone.tongue} />
-      <path d="M152 35 C156 31 161 30 166 31" stroke={tone.upper} strokeWidth="2.6" strokeLinecap="round" fill="none" />
-
-      {/* Cabedal: cor, malha e brilho. */}
-      <path d={UPPER} fill={`url(#${id("up")})`} />
-      <path d={UPPER} fill={`url(#${id("mesh")})`} />
-      <path d={UPPER} fill={`url(#${id("shine")})`} />
-      <path d={COLLAR} fill={tone.tongue} />
-      <path d={TOE} fill={tone.upperDark} fillOpacity="0.45" />
-      <path d={STRIPE_B} fill={tone.stripeB} />
-      <path d={STRIPE_A} fill={tone.stripeA} />
-      <path d={HEEL} fill={tone.heel} />
-      {/* Marca no calcanhar: duas barras inclinadas. */}
-      <path d="M52 78 L58 70 L62 70 L56 78 Z M60 78 L66 70 L70 70 L64 78 Z" fill={tone.upper} />
-      <path d={EYESTAY} fill={tone.tongue} fillOpacity="0.9" />
-      {/* Costura do cabedal. */}
-      <path
-        d="M112 112 C160 120 240 128 330 128"
-        stroke={tone.upper === VOLT ? INK : "#ffffff"}
-        strokeOpacity="0.18"
-        strokeWidth="1"
-        strokeDasharray="3 3"
-        fill="none"
-      />
-
-      {/* Costura da gáspea e furinhos de ventilação no bico. */}
-      <path d="M284 90 C292 104 297 118 302 133" stroke={tone.upperDark} strokeWidth="1.6" fill="none" />
-      {[
-        [318, 112],
-        [330, 114],
-        [342, 116],
-        [324, 121],
-        [336, 123],
-        [348, 124],
-      ].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.5" fill={tone.upperDark} />
-      ))}
-
-      {/* Cadarço: ilhoses, passadas e a laçada solta. */}
-      {LACES.map(([x, y, k]) => (
-        <g key={x}>
-          <circle cx={x - k} cy={y + 11} r="1.7" fill="#ffffff" fillOpacity="0.5" />
-          <line x1={x - k - 1} y1={y + 9} x2={x + 4} y2={y - 1} stroke={tone.lace} strokeWidth="4.2" strokeLinecap="round" />
-        </g>
-      ))}
-
-      {/* Entressola de espuma, placa de propulsão e solado. */}
-      <path d={MIDSOLE} fill={`url(#${id("mid")})`} />
-      <path d="M44 104 C90 116 140 126 200 132 C250 136 330 134 378 126" stroke={INK} strokeOpacity="0.22" strokeWidth="1.4" fill="none" />
-      <path d={MIDSOLE} fill={`url(#${id("foam")})`} opacity="0.55" />
-      <path d="M68 132 C150 143 262 146 352 138" stroke={tone.plate} strokeWidth="3" strokeLinecap="round" fill="none" />
-      <path d="M58 146 C130 156 250 158 336 150" stroke={tone.midShade} strokeWidth="1.6" strokeLinecap="round" fill="none" />
-      <path d={OUTSOLE} fill={tone.sole} />
-      {/* Cravos do solado. */}
-      {[80, 110, 140, 170, 200, 230, 260, 290, 320].map((x) => (
-        <rect key={x} x={x} y={x > 300 ? 167 : 170} width="12" height="2.4" rx="1.2" fill="#ffffff" fillOpacity="0.12" />
-      ))}
-      {/* Contorno do topo do colarinho, um fio de luz. */}
-      <path d="M58 50 C66 45 76 44 86 48 C100 54 112 60 124 58" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.4" fill="none" />
-    </svg>
-  );
-}
-
-/** Estrela cheia da nota. */
 function Star() {
   return (
     <svg viewBox="0 0 20 20" className="size-[0.9em]">
@@ -269,31 +75,9 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-/** Inclinação do tênis no palco, em graus (negativo = bico para cima). */
-const ANGLE = -11;
-
-/**
- * Marcações sobre o tênis: o ponto é dado em coordenadas do SVG (400×190) e convertido para % do
- * bloco já com a rotação aplicada, assim a etiqueta fica de pé enquanto o tênis está inclinado.
- * `labelY` é a altura da etiqueta, em % do bloco.
- */
-const CALLOUTS = [
-  { at: [86, 142], labelY: 104 },
-  { at: [326, 112], labelY: 4 },
-].map(({ at: [x, y], labelY }) => {
-  const r = (ANGLE * Math.PI) / 180;
-  const dx = x - 200;
-  const dy = y - 95;
-  const rx = 200 + dx * Math.cos(r) - dy * Math.sin(r);
-  const ry = 95 + dx * Math.sin(r) + dy * Math.cos(r);
-  return { x: (rx / 400) * 100, y: (ry / 190) * 100, labelY };
-});
-
 const PERK_ICONS = ["truck", "swap", "bolt"] as const;
 
 export function Ecommerce() {
-  const sid = useSvgId();
-  const main = TONES[0];
   return (
     <div className="flex h-full flex-col bg-[#eceef2] font-sans text-[#0b0d12]">
       {/* Faixa de aviso. */}
@@ -335,13 +119,14 @@ export function Ecommerce() {
       {/* Produto. */}
       <div className="grid min-h-0 flex-1 grid-cols-[1.32fr_1fr] gap-[1.8em] px-[2em] pb-[1.7em]">
         {/* Palco. */}
-        <div className="relative overflow-hidden rounded-[1.3em] bg-[radial-gradient(ellipse_at_58%_42%,#4a64ff_0%,#2340ff_45%,#1529c4_100%)] text-white">
-          {/* Nome em contorno, gigante, atrás do tênis. */}
-          <span className="absolute left-1/2 top-[37%] -translate-x-1/2 -translate-y-1/2 select-none text-[11em] font-black italic leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:0.012em_rgb(255_255_255/0.4)]">
+        <div className="relative overflow-hidden rounded-[1.3em] bg-[#2f3236] text-white">
+          <Foto src={d.palco.foto} position="50% 55%" eager />
+          {/* Escurece topo e base para a ficha e a galeria lerem bem sobre a foto. */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_13_18/0.55),transparent_24%,transparent_72%,rgb(11_13_18/0.6))]" />
+          {/* Nome em contorno, gigante, sobre a foto. */}
+          <span className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 select-none text-[11em] font-black italic leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:0.012em_rgb(255_255_255/0.28)]">
             {d.palco.fundo}
           </span>
-          {/* Faixas de velocidade. */}
-          <span className="absolute -left-[10%] top-[70%] h-[0.18em] w-[60%] -rotate-[9deg] bg-white/15" />
 
           {/* Topo do palco: selo e ficha técnica. */}
           <div className="absolute left-[1.3em] top-[1.2em] flex items-center gap-[0.5em]">
@@ -359,45 +144,38 @@ export function Ecommerce() {
             ))}
           </div>
 
-          {/* Tênis + sombra + marcações, num bloco de proporção fixa (as marcações ficam presas a ele). */}
-          <div className="absolute left-[49%] top-[52%] aspect-[400/190] w-[98%] -translate-x-1/2 -translate-y-1/2">
-            <span className="absolute bottom-[-4%] left-[12%] h-[16%] w-[74%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(6_12_70/0.6),rgb(6_12_70/0)_100%)] motion-safe:animate-[passo-sombra_5s_ease-in-out_infinite]" />
-            <div className="absolute inset-0 motion-safe:animate-[passo-flutua_5s_ease-in-out_infinite]">
-              <div className="absolute inset-0" style={{ transform: `rotate(${ANGLE}deg)` }}>
-                <Sneaker uid={sid(main.id)} tone={main.tone} className="absolute inset-0 size-full" />
-              </div>
-              {/* Marcações: espuma (calcanhar) e malha (bico). */}
-              {CALLOUTS.map((c, i) => (
-                <span key={c.x}>
-                  <span
-                    className="absolute w-[0.1em] -translate-x-1/2 bg-white/80"
-                    style={{ left: `${c.x}%`, top: `${Math.min(c.y, c.labelY)}%`, height: `${Math.abs(c.y - c.labelY)}%` }}
-                  />
-                  <span
-                    className="absolute size-[0.75em] -translate-x-1/2 -translate-y-1/2 rounded-full border-[0.18em] border-white bg-[#d4ff3a] shadow-[0_0_0_0.35em_rgb(255_255_255/0.18)]"
-                    style={{ left: `${c.x}%`, top: `${c.y}%` }}
-                  />
-                  <span
-                    className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] whitespace-nowrap rounded-full bg-white px-[0.75em] py-[0.35em] text-[0.6em] font-bold text-[#0b0d12] shadow-[0_0.5em_1.2em_-0.4em_rgb(0_0_0/0.5)]"
-                    style={{ left: `${c.x}%`, top: `${c.labelY}%` }}
-                  >
-                    <span className="size-[0.55em] rounded-full bg-[#2340ff]" />
-                    {d.palco.destaques[i]}
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
+          {/* Marcações: malha (cabedal) e espuma (entressola). */}
+          {CALLOUTS.map((c, i) => (
+            <span key={c.x}>
+              <span
+                className="absolute w-[0.1em] -translate-x-1/2 bg-white/80"
+                style={{ left: `${c.x}%`, top: `${Math.min(c.y, c.labelY)}%`, height: `${Math.abs(c.y - c.labelY)}%` }}
+              />
+              <span
+                className="absolute size-[0.75em] -translate-x-1/2 -translate-y-1/2 rounded-full border-[0.18em] border-white bg-[#d4ff3a] shadow-[0_0_0_0.35em_rgb(255_255_255/0.18)]"
+                style={{ left: `${c.x}%`, top: `${c.y}%` }}
+              />
+              <span
+                className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] whitespace-nowrap rounded-full bg-white px-[0.75em] py-[0.35em] text-[0.6em] font-bold text-[#0b0d12] shadow-[0_0.5em_1.2em_-0.4em_rgb(0_0_0/0.5)]"
+                style={{ left: `${c.x}%`, top: `${c.labelY}%` }}
+              >
+                <span className="size-[0.55em] rounded-full bg-[#2340ff]" />
+                {d.palco.destaques[i]}
+              </span>
+            </span>
+          ))}
 
           {/* Rodapé do palco: miniaturas das cores e contador. */}
           <div className="absolute inset-x-[1.3em] bottom-[1.1em] flex items-end justify-between">
             <span className="flex gap-[0.45em]">
-              {TONES.map((t, i) => (
+              {VISTAS.map((v, i) => (
                 <span
-                  key={t.id}
-                  className={`flex h-[2.4em] w-[3.1em] items-center justify-center rounded-[0.55em] ${i === 0 ? "bg-white ring-[0.14em] ring-[#d4ff3a]" : "bg-white/14"}`}
+                  key={v.pos}
+                  className={`relative h-[2.4em] w-[3.1em] overflow-hidden rounded-[0.55em] bg-[#2f3236] ${i === 0 ? "ring-[0.14em] ring-[#d4ff3a]" : "opacity-75 ring-1 ring-white/25"}`}
                 >
-                  <Sneaker uid={sid(`mini-${t.id}`)} tone={t.tone} className="w-[88%] -rotate-[8deg]" />
+                  <span className="absolute inset-0" style={{ transform: `scale(${v.zoom})`, transformOrigin: v.pos }}>
+                    <Foto src={d.palco.foto} position={v.pos} />
+                  </span>
                 </span>
               ))}
             </span>
@@ -452,7 +230,7 @@ export function Ecommerce() {
                 >
                   <span
                     className="block size-full rounded-full ring-1 ring-[#0b0d12]/12 ring-inset"
-                    style={{ background: `linear-gradient(135deg, ${t.tone.upper} 50%, ${t.swatch} 50%)` }}
+                    style={{ background: `linear-gradient(135deg, ${t.a} 50%, ${t.b} 50%)` }}
                   />
                 </span>
               ))}

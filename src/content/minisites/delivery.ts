@@ -25,6 +25,8 @@ export const delivery = {
     rating: "4,9",
     reviews: "2.318 avaliações",
     eta: "25–35 min",
+    /** Foto do hero. */
+    foto: "/minisites/burger-destaque.webp",
     /** Texto do selo redondo que gira em volta da chama. */
     sticker: "Feito na hora • Smash na chapa • Desde 2016 •",
     tag: { label: "O mais pedido", price: "34,90" },
@@ -34,10 +36,10 @@ export const delivery = {
     seeAll: "Ver tudo",
     /** Na mesma ordem de `items`. */
     dishes: [
-      { note: "Duas carnes de 80 g, cheddar duplo e picles", price: "34,90", badge: "Mais pedido" },
-      { note: "Bacon crocante, cebola caramelizada e barbecue", price: "38,90" },
-      { note: "Grão-de-bico na chapa, tomate e maionese verde", price: "32,90", badge: "Novo" },
-      { note: "Com casca, alecrim e maionese da casa", price: "18,90" },
+      { foto: "/minisites/burger-smash.webp", posicao: "50% 78%", note: "Duas carnes de 80 g, cheddar duplo e picles", price: "34,90", badge: "Mais pedido" },
+      { foto: "/minisites/burger-bacon.webp", posicao: "50% 55%", note: "Bacon crocante, cebola caramelizada e barbecue", price: "38,90" },
+      { foto: "/minisites/burger-veggie.webp", posicao: "50% 70%", note: "Grão-de-bico na chapa, tomate e maionese verde", price: "32,90", badge: "Novo" },
+      { foto: "/minisites/burger-batata.webp", posicao: "50% 50%", note: "Com casca, alecrim e maionese da casa", price: "18,90" },
     ],
   },
 } as const satisfies MiniSite;

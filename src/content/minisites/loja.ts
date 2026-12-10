@@ -29,6 +29,8 @@ export const loja = {
       nome: "Vestido Maré",
       tecido: "Linho natural",
       preco: "489,00",
+      foto: "/minisites/loja-campanha.webp",
+      miniatura: "/minisites/loja-look.webp",
     },
     local: "Fotografado em Paraty",
     contador: "01 / 06",
@@ -36,12 +38,16 @@ export const loja = {
     produtos: [
       {
         nome: "Camisa Brisa",
+        foto: "/minisites/loja-camisa.webp",
+        posicao: "50% 30%",
         tecido: "Linho lavado",
         preco: "259,00",
         selo: "Novo",
       },
       {
         nome: "Bolsa Cesto",
+        foto: "/minisites/loja-bolsa.webp",
+        posicao: "60% 50%",
         tecido: "Palha de buriti",
         preco: "189,00",
         selo: "Últimas peças",

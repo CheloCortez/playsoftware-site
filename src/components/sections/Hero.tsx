@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   AnimatePresence,
   motion,
@@ -15,6 +15,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { MiniSite } from "@/components/sections/hero/MiniSite";
 import { useAutoCycle } from "@/components/sections/hero/useAutoCycle";
 import { cn } from "@/lib/cn";
+import { minisitePhotos } from "@/lib/minisites";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -23,6 +24,15 @@ export function Hero() {
   const { index, pause, resume, select } = useAutoCycle(miniSites.length, cycleMs);
   const current = miniSites[index]!;
   const reduce = useReducedMotion();
+
+  // Só o exemplo atual fica montado: pré-carrega as fotos dos outros depois que a página
+  // assenta, para a troca nunca mostrar uma foto ainda em branco.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      for (const src of minisitePhotos(miniSites)) new window.Image().src = src;
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [miniSites]);
 
   // A janela começa inclinada e se endireita enquanto o hero sai da tela.
   const stageRef = useRef<HTMLDivElement>(null);

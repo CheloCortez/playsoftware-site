@@ -61,9 +61,11 @@ src/
     whatsapp.ts         # normalização de telefone + URL wa.me (+ testes)
     quote.ts            # tipos do orçamento, buildQuoteMessage, evento de pré-seleção (+ testes)
     media.ts            # mediaKind: vídeo (.mp4/.webm) ou imagem (+ testes)
+    minisites.ts        # minisitePhotos: fotos dos mini-sites, para pré-carregar (+ testes)
 public/
   portfolio/            # capturas reais dos projetos em WebP (aceita .mp4/.webm)
   founders/             # fotos dos fundadores em WebP
+  minisites/            # fotos reais dos exemplos da vitrine (créditos em docs/fotos-minisites.md)
 scripts/
   shot.sh               # screenshots headless para auditoria responsiva (leia os
                         #   comentários do topo: este Chrome tem armadilhas)
@@ -141,6 +143,12 @@ Seis "sites de cliente" desenhados em HTML/CSS/SVG (marcas fictícias), um arqui
 - O mesmo mini-site aparece várias vezes na página, então **todo id SVG passa por `sid()`**
   (`useSvgId()` de `minisites/svgId.tsx`), em `id=`, `url(#…)` e `href="#…"`. Id fixo quebra os
   degradês no mobile (a primeira cópia fica num bloco `display:none`).
+- Comida, roupa e produto são **fotos reais** (Unsplash, créditos em
+  [`docs/fotos-minisites.md`](./docs/fotos-minisites.md)), nada de objeto desenhado em SVG/CSS — o
+  traço "feito por IA" foi rejeitado pelos fundadores. Ficam em `public/minisites/` como WebP já no
+  tamanho de uso (miniatura ~420px, foto grande ≤1000px), o caminho vai no `details` do conteúdo e o
+  componente usa `<Foto>` (`hero/minisites/Foto.tsx`; `eager` só na foto grande). O Hero pré-carrega
+  todas (`lib/minisites.ts`), e `site.test.ts` confere que cada arquivo existe.
 - Preço aparece sem "R$" (o teste de conteúdo barra o símbolo); animação só `motion-safe:` com
   transform/opacity; keyframes ficam em `globals.css`, não em `<style>` dentro do componente.
 
