@@ -252,7 +252,7 @@ export const site = {
       name: "Henrique Valentino",
       role: "Cuida do negócio e de você",
       quote:
-        "Cada projeto é uma parceria. Nosso papel é traduzir ambição em estratégia e estratégia em resultado mensurável.",
+        "Cada projeto é uma parceria. Nosso papel é traduzir a sua ambição em estratégia e estratégia em resultado.",
       photo: "/founders/henrique.webp",
       linkedin: "#",
     },
@@ -260,7 +260,7 @@ export const site = {
       name: "Marcelo Monteiro",
       role: "Cuida do código",
       quote:
-        "Tecnologia boa é a que resolve dores reais de negócio. A inovação é o canal, não o objetivo.",
+        "Tecnologia boa é a que resolve as dores reais do negócio. A inovação é apenas um meio para atingir um objetivo.",
       photo: "/founders/marcelo.webp",
       linkedin: "https://www.linkedin.com/in/marcelo-cortez-monteiro/",
     },
@@ -327,8 +327,8 @@ export const site = {
   },
 
   contact: {
-    /** Placeholder — substituir pelo número real. Só dígitos, com DDI. */
-    whatsapp: "5511999999999",
+    /** WhatsApp oficial (do Marcelo). Só dígitos, com DDI. */
+    whatsapp: "5511955771210",
     /** Placeholder — substituir pelo e-mail real. */
     email: "contato@playsoftware.dev",
   },

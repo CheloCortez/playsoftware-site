@@ -71,7 +71,6 @@ funcionamento ou o deploy. Quando os dados reais estiverem disponíveis, atualiz
 
 | Campo | Onde | Placeholder atual |
 |---|---|---|
-| WhatsApp (só dígitos, com DDI) | `site.contact.whatsapp` | `5511999999999` |
 | E-mail | `site.contact.email` | `contato@playsoftware.dev` |
 | Projetos confidenciais | `site.projects[]` com `confidential: true` | Meli Warehouse — sem link e com painel ilustrado borrado no lugar da tela |
 | LinkedIn do Henrique | `site.founders[0].linkedin` | `#` (com `#`, o ícone não aparece) |
