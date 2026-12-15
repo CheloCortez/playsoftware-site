@@ -16,14 +16,24 @@ import { MiniSite } from "@/components/sections/hero/MiniSite";
 import { useAutoCycle } from "@/components/sections/hero/useAutoCycle";
 import { cn } from "@/lib/cn";
 import { minisitePhotos } from "@/lib/minisites";
+import { INTRO_DONE_EVENT } from "@/lib/intro";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const { miniSites, cycleMs } = site.hero;
-  const { index, pause, resume, select } = useAutoCycle(miniSites.length, cycleMs);
+  const { miniSites, cycleMs, firstCycleMs } = site.hero;
+  const { index, pause, resume, select } = useAutoCycle(miniSites.length, cycleMs, firstCycleMs);
   const current = miniSites[index]!;
   const reduce = useReducedMotion();
+
+  // Durante a abertura a vitrine fica parada no primeiro exemplo, que é onde
+  // a janela da abertura pousa; a troca começa a contar quando ela termina.
+  useEffect(() => {
+    if (!document.documentElement.dataset.intro) return;
+    pause();
+    window.addEventListener(INTRO_DONE_EVENT, resume, { once: true });
+    return () => window.removeEventListener(INTRO_DONE_EVENT, resume);
+  }, [pause, resume]);
 
   // Só o exemplo atual fica montado: pré-carrega as fotos dos outros depois que a página
   // assenta, para a troca nunca mostrar uma foto ainda em branco.
@@ -116,6 +126,7 @@ export function Hero() {
           }}
         >
           <motion.div
+            data-hero-window
             style={{ rotateX, scale, transformOrigin: "50% 0%" }}
             className="will-change-transform"
           >

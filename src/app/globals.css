@@ -244,4 +244,56 @@
       }
     }
   }
+
+  /* Abertura (components/layout/Intro.tsx). A camada só existe quando o script do <head>
+     marcou <html data-intro>; sem JS ou sem a marca, a página aparece pronta. Se o JS não
+     assumir em INTRO_FAILSAFE_MS (3,5 s), o failsafe esconde a camada sozinho; quando o
+     componente assume, marca data-intro="run" e o failsafe sai. */
+  .intro {
+    display: none;
+  }
+
+  html[data-intro] .intro {
+    display: block;
+    animation: intro-failsafe 0s linear 3.5s forwards;
+  }
+
+  html[data-intro="run"] .intro {
+    animation: none;
+  }
+
+  @keyframes intro-failsafe {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  /* Durante a abertura a janela do hero fica escondida: a da abertura pousa exatamente sobre ela
+     e, no último quadro, uma troca pela outra (sem duas janelas visíveis ao mesmo tempo). Ela
+     reaparece com o mesmo failsafe, se o JS não assumir; ao pular ("pulando"), já reaparece. */
+  html[data-intro="1"] [data-hero-window],
+  html[data-intro="run"] [data-hero-window] {
+    visibility: hidden;
+  }
+
+  html[data-intro="1"] [data-hero-window] {
+    animation: intro-revela 0s linear 3.5s forwards;
+  }
+
+  @keyframes intro-revela {
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Cursor de texto piscando na barra de endereço da abertura. */
+  @keyframes intro-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .intro-caret {
+    animation: intro-caret 0.7s steps(1) infinite;
+  }
 }

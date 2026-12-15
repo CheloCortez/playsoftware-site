@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { Cursor } from "@/components/layout/Cursor";
+import { Intro } from "@/components/layout/Intro";
+import { introScript } from "@/lib/intro";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -57,7 +59,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${interTight.variable} ${jetbrainsMono.variable}`}>
+    // suppressHydrationWarning: o script da abertura marca <html data-intro> antes do React.
+    <html
+      lang="pt-BR"
+      className={`${interTight.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
         <a
           href="#conteudo"
@@ -66,6 +76,7 @@ export default function RootLayout({
           {site.a11y.skipLink}
         </a>
         {children}
+        <Intro />
         <Cursor />
         <script
           type="application/ld+json"

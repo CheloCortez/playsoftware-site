@@ -53,7 +53,7 @@ src/
   components/
     ui/                 # primitivos agnósticos de conteúdo: BrowserWindow, Marquee, Button,
                         #   Section, Eyebrow, Heading, Icon
-    layout/             # Navbar, MobileMenu, Footer, Logo (SVG da marca), FloatingCta, Cursor
+    layout/             # Navbar, MobileMenu, Footer, Logo (SVG da marca), FloatingCta, Cursor, Intro (abertura)
     sections/           # Hero (+ hero/MiniSite, hero/minisites/<Tipo>.tsx, hero/useAutoCycle), Work, Levels, HowItWorks,
                         #   About, QuoteSection, QuoteWizard — cada uma consome site.ts
   lib/
@@ -62,6 +62,7 @@ src/
     quote.ts            # tipos do orçamento, buildQuoteMessage, evento de pré-seleção (+ testes)
     media.ts            # mediaKind: vídeo (.mp4/.webm) ou imagem (+ testes)
     minisites.ts        # minisitePhotos: fotos dos mini-sites, para pré-carregar (+ testes)
+    intro.ts            # quando a abertura roda + o script inline do <head> (+ testes)
 public/
   portfolio/            # capturas reais dos projetos em WebP (aceita .mp4/.webm)
   founders/             # fotos dos fundadores em WebP
@@ -189,8 +190,23 @@ Verde é só para destaque de verdade (CTA, palavra-chave do título, estado ati
   no hover os outros cards apagam. Card inteiro é link (exceto o confidencial).
 - **Uma ousadia só:** a janela do hero (inclinada, endireita com o scroll, troca sozinha
   a cada `site.hero.cycleMs` e **não para no hover** — pedido dos fundadores; só o foco de
-  teclado pausa; abas escolhem e a troca continua a partir dali). O resto da página
+  teclado pausa; abas escolhem e a troca continua a partir dali). A primeira troca
+  automática ("Site da empresa" → "Cardápio online") usa `site.hero.firstCycleMs`, 25% mais
+  rápida; depois dela, ou se o visitante escolher uma aba antes, vale `cycleMs`. A abertura
+  (abaixo) é o começo dessa mesma janela, não uma segunda ousadia. O resto da página
   é calmo — não espalhe animações de entrada por seção.
+- **Abertura** (`layout/Intro.tsx`, aprovada pelos fundadores em 2026-12-15): a cada
+  carregamento da home (refresh incluído), uma janela grande (até 94% da largura / 90% da
+  altura) digita `site.intro.address`, mostra a "planta" do site em contornos verdes, vira o
+  primeiro exemplo da vitrine e encolhe até pousar na janela do hero. Ritmo único em `RITMO`
+  (hoje 1,25 = 25% mais lento que o desenho original); ~2,7 s no total. Qualquer clique,
+  toque, rolagem ou tecla pula. O encaixe é exato (medido em ≤0,1px): a janela da abertura é
+  montada no tamanho da do hero, só ampliada por `scale`, e termina com o mesmo
+  `scale()`/`rotateX()` que o Motion escreveu nela; a do hero fica escondida durante a
+  abertura e as duas trocam no último quadro, sem fade. **Sem perspectiva** na abertura: o
+  `perspective` do palco do hero está no avô da janela e não tem efeito (a "inclinação" do
+  hero é um achatamento vertical) — se um dia corrigir isso no hero, corrija na abertura junto.
+  O pouso é uma curva de tempo fixo, não mola (a cauda da mola rastejava ~1 s).
 - **Heading**: `text` + `emphasis` (verde, não itálico) + `end` opcional.
 - **Botões**: pill (`rounded-full`), `min-h-12`; primário `bg-accent text-bg`.
 - **Seções**: `py-20 md:py-28 lg:py-36`, alternando `bg-bg`/`bg-bg-alt`.
@@ -215,7 +231,15 @@ mini-site do hero, os 5 projetos, o orçamento na etapa 1 e o link direto de Wha
 Animações nunca partem de `opacity: 0` no SSR: use `initial={false}` no `AnimatePresence`
 ou anime só depois de montar. `.reveal` em CSS puro (`animation-timeline: view()`) continua
 permitido; **não** reintroduza reveal via JS/IntersectionObserver (ver commit `947809c`).
-`prefers-reduced-motion`: sem cursor custom, marquee parado, trocas só com fade.
+`prefers-reduced-motion`: sem cursor custom, marquee parado, trocas só com fade, sem abertura.
+
+**Exceção controlada: a abertura.** Ela cobre o hero por ~2,7 s, mas o HTML continua com
+tudo pronto: a camada é `display: none` por padrão e só aparece quando o script inline do
+`<head>` (`lib/intro.ts`) marca `<html data-intro>` antes do primeiro quadro — e ele só marca
+na home, sem âncora (`#orcamento` vai direto) e sem `prefers-reduced-motion`. Sem JS, para
+robôs e nesses casos a página aparece pronta. Se o JS não assumir em 3,5 s, um failsafe em
+CSS esconde a camada e revela a janela do hero. Quando a abertura roda, o refresh começa do
+topo (`history.scrollRestoration = "manual"`), que é onde a janela pousa.
 
 ### Orçamento → WhatsApp
 

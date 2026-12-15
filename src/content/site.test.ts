@@ -118,4 +118,13 @@ describe("conteúdo do site", () => {
     expect(site.navCta.href).toBe("#orcamento");
     expect(site.floatingCta.href).toBe("#orcamento");
   });
+
+  it("digita na abertura um endereço curto, sem protocolo, que cabe na barra no celular", () => {
+    expect(site.intro.address).toMatch(/^[a-z0-9-]+(\.[a-z]{2,})+$/);
+    expect(site.intro.address.length).toBeLessThanOrEqual(24);
+  });
+
+  it("faz a primeira troca da vitrine 25% mais rápida que as demais", () => {
+    expect(site.hero.firstCycleMs).toBe(site.hero.cycleMs * 0.75);
+  });
 });

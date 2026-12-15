@@ -114,7 +114,14 @@ export const site = {
     tabsLabel: "Tipo de site mostrado na janela",
     marqueeLabel: "Clientes",
     cycleMs: 3000,
+    /** Espera só da primeira troca ("Site da empresa" → "Cardápio online"): 25% mais rápida. */
+    firstCycleMs: 2250,
     miniSites: [institucional, delivery, loja, ecommerce, plataforma, sistema] satisfies MiniSite[],
+  },
+
+  /** Abertura (a cada carregamento da home): o endereço digitado na janela vazia antes do site se montar. */
+  intro: {
+    address: "suaempresa.com.br",
   },
 
   work: {
