@@ -7,11 +7,6 @@ Ficam em `public/minisites/` já em WebP no tamanho de uso; os caminhos vivem em
 
 | Arquivo | Autor | Original |
 |---|---|---|
-| `padaria-destaque.webp` | Vicky Ng | https://unsplash.com/photos/-ee84xVMlOA |
-| `padaria-pao.webp` | Ben Stein | https://unsplash.com/photos/NPYmhef4kX4 |
-| `padaria-croissant.webp` | Vicky Nguyen | https://unsplash.com/photos/a4xoMVKzbak |
-| `padaria-sonho.webp` | Nick Fewings | https://unsplash.com/photos/kbAleG71EUc |
-| `padaria-bolo.webp` | Maia I | https://unsplash.com/photos/-BExUl4u1tU |
 | `burger-destaque.webp` | Arvid Skywalker | https://unsplash.com/photos/SuStMDMym6M |
 | `burger-smash.webp` | Arvid Skywalker | https://unsplash.com/photos/knraRhF5aKA |
 | `burger-bacon.webp` | amirali mirhashemian | https://unsplash.com/photos/9Bqiusimq6M |
@@ -22,3 +17,8 @@ Ficam em `public/minisites/` já em WebP no tamanho de uso; os caminhos vivem em
 | `loja-camisa.webp` | tian dayong | https://unsplash.com/photos/S4f4apZd-hA |
 | `loja-bolsa.webp` | Tuyen Vo | https://unsplash.com/photos/Ak7lAuarT1I |
 | `tenis-par.webp` | Mnz | https://unsplash.com/photos/lCg-GLhluDU |
+| `obra-destaque.webp` | Marek Minor | https://unsplash.com/photos/jutV-62S_tQ |
+| `obra-residencial.webp` | Paul Menz | https://unsplash.com/photos/DqV7R-iU4-I |
+| `obra-comercial.webp` | Matt Reames | https://unsplash.com/photos/U6WuKgCYbKE |
+| `obra-galpao.webp` | Point3D Commercial Imaging Ltd. | https://unsplash.com/photos/fJDCibAnl6U |
+| `obra-casa.webp` | juan verdaguer aguerrebehere | https://unsplash.com/photos/0n94KqRz6rQ |

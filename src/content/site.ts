@@ -188,7 +188,7 @@ export const site = {
         title: "Site da empresa",
         description:
           "Para aparecer no Google, passar confiança e receber contatos pelo WhatsApp.",
-        examples: "Padarias, oficinas, consultórios, escritórios.",
+        examples: "Construtoras, oficinas, consultórios, escritórios.",
         cta: "Quero um site",
         preview: "institucional",
       },
