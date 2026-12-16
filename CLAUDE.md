@@ -13,7 +13,8 @@ Site de página única (`/`) da Play Software: dois devs que fazem sites, lojas 
 sistemas para **donos de pequenas e médias empresas**. Não é vitrine de big tech: a página
 inteira existe para o visitante clicar em **"Quanto custa meu site?"** e mandar um orçamento
 pelo WhatsApp (o preço nunca aparece no site; ele descobre na conversa que é barato).
-Linguagem de dono de empresa, sem jargão (SaaS, MVP, sprint, workflow — há teste barrando).
+Linguagem de dono de empresa, sem jargão (SaaS, MVP, sprint, workflow — há teste barrando;
+única exceção: o rótulo "SaaS" da AulaMarcada em "Trabalhos reais", pedido dos fundadores em 2026-12-16).
 
 100% estático — sem backend, sem banco de dados, sem CMS. Todo o conteúdo textual vive em
 `src/content/site.ts`.

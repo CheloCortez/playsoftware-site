@@ -55,7 +55,16 @@ describe("conteúdo do site", () => {
 
   it("não fala em preço nem usa jargão de big tech", () => {
     const tudo = JSON.stringify(site);
-    expect(tudo).not.toMatch(/R\$|\bSaaS\b|\bMVP\b|workflow|sprint/i);
+    expect(tudo).not.toMatch(/R\$|\bMVP\b|workflow|sprint/i);
+  });
+
+  it("só usa \"SaaS\" no rótulo da AulaMarcada (pedido dos fundadores)", () => {
+    const semRotulo = {
+      ...site,
+      projects: site.projects.map((p) => (p.title === "AulaMarcada" ? { ...p, tag: "" } : p)),
+    };
+    expect(site.projects.find((p) => p.title === "AulaMarcada")?.tag).toBe("SaaS");
+    expect(JSON.stringify(semRotulo)).not.toMatch(/\bSaaS\b/i);
   });
 
   it("usa acentuação em português (nenhum texto é ASCII puro por engano)", () => {
@@ -67,12 +76,12 @@ describe("conteúdo do site", () => {
     expect(site.contact.whatsapp).toMatch(/^\d{12,13}$/);
   });
 
-  it("mostra os projetos em escada, do mais simples ao mais completo", () => {
+  it("mostra os projetos na ordem combinada (TSTECK e AulaMarcada lado a lado no topo)", () => {
     expect(site.projects.map((p) => p.title)).toEqual([
       "TSTECK Equipamentos",
-      "Vortex Patins",
-      "Lemontech",
       "AulaMarcada",
+      "Lemontech",
+      "13 a 0",
       "Meli Warehouse",
     ]);
   });

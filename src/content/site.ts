@@ -129,7 +129,7 @@ export const site = {
     title: "Do mais simples ao",
     titleEmphasis: "mais completo.",
     subtitle:
-      "Cada projeto resolveu um problema diferente: aparecer no Google, vender online ou organizar a operação inteira.",
+      "Todos estes sites foram pedidos por clientes reais, e cada um resolveu um problema diferente: aparecer no Google, organizar a operação inteira ou colocar um jogo no ar.",
     linkLabel: "Ver site",
     confidentialLabel: "Projeto confidencial",
     /** `{title}` é substituído pelo nome do projeto. */
@@ -138,7 +138,7 @@ export const site = {
 
   projects: [
     {
-      tag: "Site institucional",
+      tag: "Site · empresa de equipamentos para obras",
       title: "TSTECK Equipamentos",
       description:
         "Site para uma empresa de equipamentos para obras passar solidez e receber pedidos de orçamento de todo o Brasil.",
@@ -147,13 +147,13 @@ export const site = {
       media: "/portfolio/tsteck.webp",
     },
     {
-      tag: "Site · escola e marca",
-      title: "Vortex Patins",
+      tag: "SaaS",
+      title: "AulaMarcada",
       description:
-        "Site de uma escola e marca de patinação artística, com identidade forte e contato direto pelo WhatsApp.",
-      url: "https://escolavortex.com.br/",
-      address: "escolavortex.com.br",
-      media: "/portfolio/vortex.webp",
+        "Sistema de agendamento para professores particulares: agenda, alunos, pagamentos e lembretes num lugar só.",
+      url: "https://aulamarcada.com",
+      address: "aulamarcada.com",
+      media: "/portfolio/aulamarcada.webp",
     },
     {
       tag: "Site · empresa de tecnologia",
@@ -165,13 +165,13 @@ export const site = {
       media: "/portfolio/lemontech.webp",
     },
     {
-      tag: "Sistema completo",
-      title: "AulaMarcada",
+      tag: "Jogo online",
+      title: "13 a 0",
       description:
-        "Sistema de agendamento para professores particulares: agenda, alunos, pagamentos e lembretes num lugar só.",
-      url: "https://aulamarcada.com",
-      address: "aulamarcada.com",
-      media: "/portfolio/aulamarcada.webp",
+        "Jogo para fãs de Counter-Strike: o visitante monta um time dos sonhos com jogadores históricos e disputa um campeonato mundial inteiro, com desafio novo todo dia.",
+      url: "https://jogar13a0.com.br",
+      address: "jogar13a0.com.br",
+      media: "/portfolio/jogar13a0.webp",
     },
     {
       tag: "Sistema sob medida · confidencial",
